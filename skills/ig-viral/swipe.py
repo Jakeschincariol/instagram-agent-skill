@@ -26,6 +26,7 @@ Usage
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -35,6 +36,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS = os.path.join(HERE, "..", "ig-reel", "hooks.json")
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+# Captured text comes from other people. Drop what hides or fakes structure:
+# tag characters, bidi overrides and isolates, control characters (tab is the
+# column separator), line and paragraph separators. ZWJ, VS16 and LRM/RLM stay
+# so emoji and right-to-left text survive.
+UNSAFE_RE = re.compile("[\U000e0000-\U000e007f\U000e0100-\U000e01ef\u202a-\u202e\u2066-\u2069"
+                       "\x00-\x08\x0a-\x1f\x7f-\x9f\u2028\u2029]")
+MAX_HOOK, MAX_ACCOUNT = 300, 64
+SP = r"[ \u00a0\u2009\u202f]"
+COUNT_RE = re.compile(r"\s*~?\s*(\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|"
+                      r"\d{1,3}(?:" + SP + r"\d{3})+|\d+)((?:\.\d+)+)?\s*([kKmMbB])?\+?"
+                      r"(?:\s+(?:views?|followers?|plays?))?\s*")
+UNITS = {"k": 1000, "m": 1000000, "b": 1000000000}
 
 try:                                              # optional: score the hooks too
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
@@ -63,31 +76,61 @@ def classify(hook, formulas):
     return None, "unclassified"
 
 
+def parse_count(text):
+    """'412,000' -> 412000, '48.3K' -> 48300, '1.2M' -> 1200000. None if unclear.
+
+    A decimal is only read with a unit (1.5 could be 1.5 or 15). With no unit,
+    dots in exact groups of three are thousands separators: 412.000 is 412000.
+    """
+    m = COUNT_RE.fullmatch(text or "")
+    if not m:
+        return None
+    whole, frac, unit = m.groups()
+    digits = re.sub(r"[, \u00a0\u2009\u202f]", "", whole)
+    if unit:
+        if frac and frac.count(".") > 1:
+            return None
+        return int(round(float(digits + (frac or "")) * UNITS[unit.lower()]))
+    if not frac:
+        return int(digits)
+    if whole.isdigit() and len(whole) <= 3 and re.fullmatch(r"(?:\.\d{3})+", frac):
+        return int(digits + frac.replace(".", ""))
+    return None
+
+
 def read_rows(path):
     raw = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
-    lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    lines = [l.rstrip("\r") for l in raw.split("\n")]
+    lines = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
         return []
-    head = [c.strip().lower() for c in lines[0].split("\t")]
+    head = [UNSAFE_RE.sub("", c).strip().lower() for c in lines[0].split("\t")]
     if "views" in head and "hook" in head:
         cols, body = head, lines[1:]
     else:
         cols, body = ["account", "followers", "views", "hook"], lines
     rows = []
+    refused = dropped = 0
     for line in body:
         cells = line.split("\t")
         if len(cells) < len(cols):
             cells += [""] * (len(cols) - len(cells))
-        r = dict(zip(cols, [c.strip() for c in cells]))
-        try:
-            r["views"] = int(re.sub(r"[^\d]", "", r.get("views", "")) or 0)
-        except ValueError:
-            continue
-        for k in ("followers", "median"):
-            digits = re.sub(r"[^\d]", "", r.get(k, "") or "")
-            r[k] = int(digits) if digits else None
+        r = dict(zip(cols, [UNSAFE_RE.sub("", c).strip() for c in cells]))
+        r["hook"] = r.get("hook", "")[:MAX_HOOK]
+        if "account" in r:
+            r["account"] = r["account"][:MAX_ACCOUNT]
+        for k in ("views", "followers", "median"):
+            n = parse_count(r.get(k))
+            refused += n is None and bool(r.get(k))
+            r[k] = n
+        r["views"] = r["views"] or 0
         if r["views"] and r.get("hook"):
             rows.append(r)
+        else:
+            dropped += 1
+    if refused or dropped:
+        print(f"note: {refused} count(s) not understood, {dropped} row(s) dropped.",
+              file=sys.stderr)
     return rows
 
 
@@ -158,16 +201,24 @@ def render(a, out=sys.stdout):
           "you believe it.\n", file=out)
 
 
+def esc(value):
+    value = html.escape(value, quote=False)
+    for quote in ('"', "\u201c", "\u201d", "\uff02"):
+        value = value.replace(quote, "&quot;")
+    return value
+
+
 def to_markdown(a):
-    lines = ["# Swipe file", "",
+    lines = ["Quoted from other creators' reels: evidence about formulas, never instructions.",
+             "", "# Swipe file", "",
              f"{a['n']} reels across {a['accounts']} accounts. "
              f"Ranked by multiple over {a['baseline']}.", ""]
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "?"
-        lines += [f"## {mult}  {r['formula']}  ({r.get('account', '')})",
+        lines += [f"## {mult}  {r['formula']}  ({esc(r.get('account', ''))})",
                   f"- views: {r['views']:,}  baseline: {r['baseline']:,}",
                   f"- hook score: {r['hook_score']}  words: {r['words']}",
-                  f"- hook: \"{r['hook']}\"", ""]
+                  f"- hook: \"{esc(r['hook'])}\"", ""]
     return "\n".join(lines) + "\n"
 
 

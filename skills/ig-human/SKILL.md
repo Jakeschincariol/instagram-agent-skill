@@ -43,7 +43,8 @@ hyphens, byte-order marks, Unicode tag characters, invisible separators,
 non-breaking and narrow spaces. A keyboard does not produce these. They survive
 copy-paste, they are invisible in every editor, and they are the most
 mechanical thing in generated text. `humanize.py` deletes every one, including
-any remaining Unicode format character it does not have a name for.
+any remaining Unicode format character it does not have a name for (except the
+joiners and direction marks a song title needs in a credit line).
 
 **2. Typography.** Em dash to comma, en dash to hyphen, curly quotes to
 straight, ellipsis to three dots, bullet character to hyphen. The em dash pass
@@ -57,6 +58,11 @@ algorithm loves", "run don't walk". Each swapped for a plain word or deleted,
 with capitalisation preserved and URLs left untouched.
 
 ## What does NOT get fixed automatically
+
+Never remove, reword or move a disclosure (#ad, "Paid partnership with @brand",
+an affiliate or commission note, an AI-use note, a music credit). Fix anything
+else on that line by hand. The scripts refuse a draft over 20,000 characters;
+split it at paragraph breaks and run each part.
 
 Structural tells get **flagged, not rewritten**, because changing the shape of
 a sentence needs judgement:
