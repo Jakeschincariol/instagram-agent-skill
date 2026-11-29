@@ -31,6 +31,13 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
+sys.path.insert(0, HERE)
+try:                                              # optional: mask what must not change
+    from humanize import unprotected              # noqa: E402
+except Exception:                                 # detect.py copied on its own
+    unprotected = None
+    print("note: humanize.py not importable, handles and disclosures are not masked.",
+          file=sys.stderr)
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
 WORD_RE = re.compile(r"[A-Za-z']+")
@@ -84,6 +91,8 @@ def check_specificity(text):
 
 def check_slop(text, lex):
     """Stock vocabulary density against the lexicon."""
+    if unprotected:
+        text = unprotected(text)   # words the writer must not change do not count
     w = words(text)
     if not w:
         return 50.0, "empty"
@@ -204,6 +213,11 @@ def main():
     targets = [(args.input, read(args.input))]
     if args.compare:
         targets.append((args.compare, read(args.compare)))
+    for name, text in targets:
+        if len(text) > 20000:               # a caption is at most 2,200
+            print(f"{name}: {len(text):,} characters, over the 20,000 limit. "
+                  "Split it at paragraph breaks and run each part.", file=sys.stderr)
+            sys.exit(2)
 
     payload = []
     for name, text in targets:

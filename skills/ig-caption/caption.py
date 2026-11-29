@@ -53,6 +53,11 @@ ASKS = [
     (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
 ]
 
+# A sponsorship disclosure belongs in line 1, where people see it without a tap,
+# so it is not a hashtag to push below the fold.
+DISCLOSURE_TAGS = {"#ad", "#sponsored", "#paidpartnership"}
+DISCLOSURE_RE = re.compile(r"(?i)#(?:ad|sponsored|paidpartnership)\b|\bpaid partnership\b")
+
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",
                "#trending", "#instagood", "#love", "#follow", "#like4like", "#reels",
                "#reelsinstagram", "#viralreels", "#instadaily"}
@@ -103,7 +108,7 @@ def analyse(text, cut=TRUNCATE, keywords=None):
 
     if not first_line:
         add("FIRST LINE", "FAIL", "the caption opens on a blank line")
-    elif first_line.startswith("#") or first_line.startswith("@"):
+    elif first_line.startswith(("#", "@")) and not DISCLOSURE_RE.match(first_line):
         add("FIRST LINE", "FAIL",
             "opens on a hashtag or a mention, which is the one position worth a sentence")
     elif len(first_line) > cut:
@@ -129,13 +134,21 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     else:
         add("HASHTAGS", "PASS", f"{len(tags)} tag(s)" + (f": {' '.join(tags)}" if tags else ""))
 
-    if not tags:
+    placed = [t for t in tags if t.lower() not in DISCLOSURE_TAGS]
+    if not placed:
         add("TAG PLACEMENT", "PASS", "no tags to place")
-    elif any(re.search(r"(?:^|\s)" + re.escape(t) + r"\b", window) for t in tags):
+    elif any(re.search(r"(?:^|\s)" + re.escape(t) + r"\b", window) for t in placed):
         add("TAG PLACEMENT", "WARN", "a hashtag is inside the visible window, "
                                      "spending feed space on a label")
     else:
         add("TAG PLACEMENT", "PASS", "tags are below the fold")
+
+    if DISCLOSURE_RE.search(stripped):
+        if DISCLOSURE_RE.search(window):
+            add("DISCLOSURE", "PASS", "the sponsorship disclosure is visible before the tap")
+        else:
+            add("DISCLOSURE", "WARN", "the sponsorship disclosure sits behind '... more'. "
+                                      "Put it in line 1 and use the Paid partnership label")
 
     add("LINKS", "WARN" if links else "PASS",
         f"{len(links)} link(s) in the caption, and captions are not clickable. "

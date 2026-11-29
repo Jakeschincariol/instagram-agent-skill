@@ -36,7 +36,22 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
 
-URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
+URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+|[@#][\w.]+")
+# Disclosures are legal or platform statements, so their words are protected
+# like URLs: #ad, "paid partnership", affiliate and commission notes, AI use.
+SPAN_RE = re.compile(
+    r"(?i)#(?:ad|sponsored|paidpartnership)\b|\bpaid partnership\b|\baffiliate\b"
+    r"|\bcommission\b|\bAI[- ](?:assisted|generated|clone)\b"
+    r"|\b(?:made|created|edited|generated) with AI\b")
+# A music credit line is a song title: it passes through whole, minus hidden characters.
+CREDIT_RE = re.compile(r"(?i)^\W*(?:music|song|audio|sound)\s*(?::|[-\u2013\u2014]\s)"
+                       r"|^\s*[\U0001F3B5\U0001F3B6\u266A\u266B]\s*(?::|(?=.{1,80}$)"
+                       r"(?=.*(?:\s[-\u2013\u2014]\s|\sby\s))"
+                       r"(?!.*[.!?]\s*$))")
+# Inside a credit line every format character goes except the joiners and direction
+# marks a title needs.
+KEEP_IN_CREDIT = "\u200c\u200d\u200e\u200f\u061c"
+MAX_CHARS = 20000        # a caption is at most 2,200; stops runaway regex time
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
 
 
@@ -54,19 +69,39 @@ def _cp(spec):
 
 
 def protect_urls(text):
-    """Swap URLs for placeholders so no pass rewrites inside a link."""
+    """Swap URLs, @handles, #hashtags, disclosure words and credit lines for
+    placeholders so no pass rewrites inside them. Returns the text, what was
+    stashed and how many hidden characters were dropped from credit lines."""
     found = []
 
     def stash(m):
         found.append(m.group(0))
         return f"\x00URL{len(found) - 1}\x00"
 
-    return URL_RE.sub(stash, text), found
+    hidden = 0
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if CREDIT_RE.search(line):
+            n = sum(1 for c in line if unicodedata.category(c) == "Cf"
+                    and c not in KEEP_IN_CREDIT)
+            line = "".join(c for c in line if unicodedata.category(c) != "Cf"
+                           or c in KEEP_IN_CREDIT)
+            hidden += n
+            found.append(line)
+            lines[i] = f"\x00URL{len(found) - 1}\x00"
+    text = SPAN_RE.sub(stash, "\n".join(lines))
+    return URL_RE.sub(stash, text), found, hidden
+
+
+def unprotected(text):
+    """The text without credit lines, disclosure words, handles and hashtags."""
+    text = "\n".join(l for l in text.split("\n") if not CREDIT_RE.search(l))
+    return URL_RE.sub(" ", SPAN_RE.sub(" ", text))
 
 
 def restore_urls(text, found):
-    for i, url in enumerate(found):
-        text = text.replace(f"\x00URL{i}\x00", url)
+    for i in reversed(range(len(found))):       # a stash can sit inside a later one
+        text = text.replace(f"\x00URL{i}\x00", found[i])
     return text
 
 
@@ -205,8 +240,11 @@ def restore_capitals(original, text):
 
 def humanize(text, lex):
     raw_for_case = text
-    text, urls = protect_urls(text)
+    text, urls, hidden = protect_urls(text)
     text, inv = pass_invisible(text, lex)
+    if hidden:
+        inv.append({"name": "hidden characters in a credit line", "count": hidden,
+                    "action": "delete"})
     text, typo = pass_typographic(text, lex)
     text, lexi = pass_lexical(text, lex)
     text = restore_capitals(raw_for_case, text)
@@ -215,7 +253,8 @@ def humanize(text, lex):
         "invisible": inv,
         "typographic": typo,
         "lexical": lexi,
-        "structures": scan_structures(text, lex),
+        "structures": scan_structures(SPAN_RE.sub(" ", "\n".join(
+            l for l in text.split("\n") if not CREDIT_RE.search(l))), lex),
     }
 
 
@@ -263,6 +302,10 @@ def main():
     args = ap.parse_args()
 
     raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
+    if len(raw) > MAX_CHARS:
+        print(f"input is {len(raw):,} characters, over the {MAX_CHARS:,} limit. "
+              "Split it at paragraph breaks and run each part.", file=sys.stderr)
+        sys.exit(2)
     lex = load_lexicon(args.lexicon)
     clean, report = humanize(raw, lex)
 

@@ -975,7 +975,7 @@
     },
     {
       "id": "as-an-ai",
-      "regex": "(?i)\\bas an ai\\b|\\bas a language model\\b",
+      "regex": "(?i)\\bas an ai(?:\\s+(?:language\\s+)?(?:model|assistant))?,?\\s+i\\b|\\bas a language model\\b",
       "name": "Model self-reference",
       "fix": "Delete the sentence."
     },

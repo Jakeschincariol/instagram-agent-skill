@@ -50,6 +50,10 @@ The ask     one. Comment a keyword, save it, or DM. One.
 Hashtags    up to five, on their own line at the bottom, or none.
 ```
 
+For a sponsored post, put the disclosure (`#ad` or "Paid partnership with ...")
+in line 1 and use Instagram's Paid partnership label. Never leave it behind
+"... more" or in the hashtag block.
+
 Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
 the tap and then delivers 600 characters beats one that delivers 1,800.
 
