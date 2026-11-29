@@ -30,8 +30,17 @@ Install this skill, then confirm /ig-reel works.
 Or do it yourself, in Claude Code:
 
 ```bash
+mkdir -p ~/.claude/skills
 git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
 cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
+```
+
+On Windows, in PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+Copy-Item -Recurse instagram-agent-skill\skills\ig-* "$HOME\.claude\skills\"
 ```
 
 Or as a plugin:
@@ -46,9 +55,16 @@ Project-local instead of global: copy the same folders into your repo's
 of a chat and it runs as a mode. You lose the five Python tools, which is most
 of the point of `/ig-reel` and `/ig-human`, but the rest works.
 
-Then spend ten minutes on `templates/voice.md`. Copy it to
-`~/.claude/instagram/voice.md` and fill it in, or send Claude three of your own
-reels and say "write my voice.md from these". Every skill reads that file. It
+Then spend ten minutes on `templates/voice.md`. Create the directory first,
+then copy the file and fill it in:
+
+```bash
+mkdir -p ~/.claude/instagram
+cp templates/voice.md ~/.claude/instagram/voice.md
+```
+
+Or send Claude three of your own reels and say "write my voice.md from these".
+Every skill reads that file. It
 matters more here than on other platforms, because you have to say the words
 out loud.
 
