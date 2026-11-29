@@ -34,6 +34,20 @@ git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
 cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
 ```
 
+To keep the whole repository (templates, hooks, skill sources) under Claude
+Code's skills directory, clone it there and then surface the individual skills
+one level up, where Claude Code discovers them:
+
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git \
+  ~/.claude/skills/instagram-agent-skill
+cp -r ~/.claude/skills/instagram-agent-skill/skills/ig-* ~/.claude/skills/
+```
+
+Restart Claude Code and type `/ig-reel`. If the command is listed, the skills
+were installed in the right place.
+
 Or as a plugin:
 
 ```
