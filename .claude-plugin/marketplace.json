@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "instagram-agent-skill",
-  "description": "The Instagram agent skill pack for Claude",
+  "description": "The Instagram agent skill pack for coding agents",
   "owner": {
     "name": "Jake Schincariol",
     "url": "https://opusjake.ai"
@@ -9,10 +9,27 @@
   "plugins": [
     {
       "name": "instagram-agent",
-      "description": "Thirteen Claude skills that run an Instagram account, including a scored hook panel, a viral research skill, a caption linter and a humanizer.",
+      "displayName": "Instagram Agent",
       "source": "./",
+      "description": "Thirteen skills that run an Instagram account, including a scored hook panel, a viral research skill, a caption linter and a humanizer.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jake Schincariol",
+        "url": "https://opusjake.ai"
+      },
+      "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "repository": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "license": "MIT",
       "category": "productivity",
-      "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill"
+      "keywords": [
+        "instagram",
+        "reels",
+        "content",
+        "writing",
+        "humanizer",
+        "social",
+        "marketing"
+      ]
     }
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "name": "instagram-agent",
+  "version": "1.0.0",
+  "description": "Thirteen agent skills that run an Instagram account: Reels off 26 scored hook formulas, viral research, a caption linter, carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing, audits, and a humanizer.",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill",
+  "repository": "https://github.com/Jakeschincariol/instagram-agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "reels",
+    "content",
+    "writing",
+    "humanizer",
+    "social",
+    "marketing",
+    "captions"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Instagram Agent",
+    "shortDescription": "Instagram content skill pack",
+    "longDescription": "Thirteen skills that write Instagram content and leave posting to you. Free, MIT, no signup, no API key, nothing to connect.\n\n/ig-reel turns one idea into a Reel off 26 hook formulas, scores the hook, then writes the script, on-screen text, and a timed beat sheet. /ig-viral finds what is working in a niche and ranks it by outlier multiple. /ig-caption lints against the feed's 125-character truncation and the five-hashtag cap. /ig-carousel, /ig-story, /ig-profile, /ig-plan, /ig-comment, /ig-reply, /ig-dm, /ig-repurpose, and /ig-audit cover the rest of the account. /ig-human strips em dashes, slop vocabulary, and invisible watermark characters, then scores the draft on a five-check panel.\n\nFive local Python tools ship with the skills (hookscore, beats, caption, humanize/detect, swipe). Nothing posts to Instagram; every skill ends with a copy-ready block for you to publish.",
+    "developerName": "Jake Schincariol",
+    "category": "Productivity",
+    "capabilities": [
+      "Reel scripts and hook scoring",
+      "Caption linting",
+      "Viral research swipe files",
+      "Humanizer and AI-fingerprint checks"
+    ],
+    "websiteURL": "https://github.com/Jakeschincariol/instagram-agent-skill",
+    "privacyPolicyURL": "https://opusjake.ai/privacy",
+    "termsOfServiceURL": "https://opusjake.ai/terms",
+    "supportURL": "https://github.com/Jakeschincariol/instagram-agent-skill/issues",
+    "defaultPrompt": [
+      "Write a Reel about this idea",
+      "Humanize this caption draft",
+      "Score my Instagram profile"
+    ],
+    "brandColor": "#2F2B25",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
