@@ -1,6 +1,6 @@
 # The Instagram agent skill
 
-Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no
+Thirteen agent skills that run an Instagram account. Free, MIT, no signup, no
 API key, nothing to connect.
 
 One of them writes your Reels off 26 hook formulas and scores the hook before
@@ -34,23 +34,44 @@ git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
 cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
 ```
 
-Or as a plugin:
+Or as a plugin (see marketplace install below).
+
+Project-local instead of global: copy the same folders into your agent's
+skills directory (for example `.claude/skills/` or `~/.agents/skills/`). No
+plugin loader at all? Paste any single `SKILL.md` at the top of a chat and it
+runs as a mode. You lose the five Python tools, which is most of the point of
+`/ig-reel` and `/ig-human`, but the rest works.
+
+Then spend ten minutes on `templates/voice.md`. Copy it to
+`~/.claude/instagram/voice.md` (or the equivalent path your agent uses) and
+fill it in, or send three of your own reels and say "write my voice.md from
+these". Every skill reads that file. It matters more here than on other
+platforms, because you have to say the words out loud.
+
+## Agent Skills marketplace
+
+An agent-agnostic [Agent Skills](https://agentskills.io/) marketplace lives at
+[`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). It
+registers the `instagram-agent` plugin already in this repository (the thirteen
+skills under `skills/`).
+
+**Install (generic):** point your agent's marketplace/plugin loader at this
+repository (or at `.agents/plugins/marketplace.json`) and install the
+`instagram-agent` plugin.
+
+**Codex:**
+
+```sh
+codex plugin marketplace add Jakeschincariol/instagram-agent-skill
+codex plugin add instagram-agent@instagram-agent-skill
+```
+
+**Claude Code:**
 
 ```
 /plugin marketplace add Jakeschincariol/instagram-agent-skill
-/plugin install instagram-agent
+/plugin install instagram-agent@instagram-agent-skill
 ```
-
-Project-local instead of global: copy the same folders into your repo's
-`.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top
-of a chat and it runs as a mode. You lose the five Python tools, which is most
-of the point of `/ig-reel` and `/ig-human`, but the rest works.
-
-Then spend ten minutes on `templates/voice.md`. Copy it to
-`~/.claude/instagram/voice.md` and fill it in, or send Claude three of your own
-reels and say "write my voice.md from these". Every skill reads that file. It
-matters more here than on other platforms, because you have to say the words
-out loud.
 
 ## The thirteen
 
