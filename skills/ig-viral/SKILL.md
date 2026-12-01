@@ -18,7 +18,7 @@ looks. Run it monthly, not daily. Formulas last a season.
 One tool lives in this folder and it runs:
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 "${CLAUDE_SKILL_DIR}/swipe.py" captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
 ## The one idea that makes this worth doing
@@ -104,20 +104,17 @@ as said, not as written.
 
 ## Step 3: rank it
 
-Fill a tab-separated file with a header row and run the script:
+Fill `captured.tsv` with a tab-separated header and one row per reel:
 
 ```
 account	followers	median	views	hook
 @someone	48000	11000	412000	nobody tells you your first 30 reels are supposed to flop
 ```
 
-```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
-```
-
-It computes the outlier multiple, names the hook formula using the same 26
-formulas `/ig-reel` writes from, scores each hook with `hookscore.py`, and
-prints what separates the top third from the bottom third.
+Run the swipe command above. It computes the outlier multiple, names the hook
+formula using the same 26 formulas `/ig-reel` writes from, scores each hook
+with `hookscore.py`, and prints what separates the top third from the bottom
+third.
 
 ## Step 4: say what it means, carefully
 

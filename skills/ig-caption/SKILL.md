@@ -13,8 +13,8 @@ description: >-
 One tool lives in this folder and it runs:
 
 ```bash
-python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 "${CLAUDE_SKILL_DIR}/caption.py" caption.txt
+python3 "${CLAUDE_SKILL_DIR}/caption.py" caption.txt --keywords "client proposals,agency pricing"
 ```
 
 It prints the caption the way the feed prints it: the first 125 characters in a
@@ -78,7 +78,7 @@ that reads normally. "Client proposals" as words in line three, not
 Ask for two or three of those terms, then pass them to the linter:
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 "${CLAUDE_SKILL_DIR}/caption.py" draft.txt --keywords "client proposals,agency pricing"
 ```
 
 ## Rules
@@ -102,8 +102,8 @@ python3 caption.py draft.txt --keywords "client proposals,agency pricing"
 2. Draft it.
 3. Run `/ig-human` on it. Captions are short, so slop is louder here than
    anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
-   every WARN out loud rather than silently.
+4. Run the linter as shown above with the user's search terms. Fix every
+   FAIL. Decide on every WARN out loud rather than silently.
 5. Print the copy-ready block, then the receipt:
 
 ```
