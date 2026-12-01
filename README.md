@@ -73,13 +73,20 @@ out loud.
 ## The five tools that actually run
 
 No dependencies, no network, nothing uploaded. They run on your machine, on
-your text.
+your text. Run the examples below from the repository root, with your input
+files there or with absolute paths to them.
+
+Inside a skill, Claude Code 2.1.69 or later fills in `${CLAUDE_SKILL_DIR}`
+with that skill's installed directory. If your host doesn't fill it in or
+you're running the command by hand, use the path to the folder containing
+that `SKILL.md`. Relative input and output paths still point to your working
+directory, not the skill folder.
 
 ### Hooks
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your options
-python3 beats.py script.txt --target 30     # time it before you shoot it
+python3 skills/ig-reel/hookscore.py hooks.txt          # rank your options
+python3 skills/ig-reel/beats.py script.txt --target 30 # time it before you shoot it
 ```
 
 ```
@@ -124,7 +131,7 @@ BEAT SHEET  ·  73 words  ·  ~26.6s at 165 wpm  ·  target 30.0s
 ### The caption
 
 ```bash
-python3 caption.py caption.txt --keywords "client contracts,freelance pricing"
+python3 skills/ig-caption/caption.py caption.txt --keywords "client contracts,freelance pricing"
 ```
 
 Instagram gives a caption about 125 characters in the feed and hides the rest
@@ -153,9 +160,9 @@ Instagram cut it on 18 December 2025.
 ### The humanizer
 
 ```bash
-python3 humanize.py draft.txt --report      # clean it, show every change
-python3 detect.py draft.txt                  # score it, five checks
-python3 detect.py before.txt after.txt       # prove the delta
+python3 skills/ig-human/humanize.py draft.txt --report # clean it, show every change
+python3 skills/ig-human/detect.py draft.txt            # score it, five checks
+python3 skills/ig-human/detect.py before.txt after.txt # prove the delta
 ```
 
 **What comes out automatically:**
@@ -199,7 +206,7 @@ After `humanize.py`, with the flagged structures still unrewritten:
 ### The swipe file
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 skills/ig-viral/swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
 Raw views are not evidence. A 2,000,000-follower account doing 400,000 views
