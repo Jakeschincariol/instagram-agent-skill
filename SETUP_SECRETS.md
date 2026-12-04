@@ -15,7 +15,7 @@ This repository **must be public** (or the release assets otherwise publicly dow
 Locally run `claude setup-token`, follow the browser login, copy the printed token (uses your Claude subscription).
 
 ## 2. `GEMINI_API_KEY`
-Create a key at <https://aistudio.google.com/apikey>. The `gemini` CLI reads it from the environment automatically. (Vertex AI alternative: set `GOOGLE_GENAI_USE_VERTEXAI` + credentials instead — the workflow file would need those env vars added.) Video QA needs a model with video support; default is `gemini-2.5-pro` (override with env `GEMINI_MODEL`).
+Create a key at <https://aistudio.google.com/apikey>. The `gemini` CLI reads it from the environment automatically. (Vertex AI alternative: set `GOOGLE_GENAI_USE_VERTEXAI` + credentials instead — the workflow file would need those env vars added.) Video QA needs a model with video support; pinned to `gemini-2.5-pro`.
 
 ## 3. `GH_PAT`
 Fine-grained token at <https://github.com/settings/personal-access-tokens/new>: Resource owner `mae-academy`, repository access → **`mae-academy/hyperframes`**, permission **Contents: Read-only**. (A classic PAT with `repo` scope also works.)

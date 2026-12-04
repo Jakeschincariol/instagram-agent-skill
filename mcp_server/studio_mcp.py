@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BACKLOG = ROOT / "topics_backlog.md"
 HISTORY = ROOT / "published_history.json"
 GEMINI_BIN = os.environ.get("GEMINI_BIN", "gemini")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-pro")
+GEMINI_MODEL = "gemini-2.5-pro"  # pinned; credentials come only from env (GEMINI_API_KEY)
 GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "600"))
 N_FRAMES = int(os.environ.get("QA_FRAME_COUNT", "12"))
 
@@ -127,8 +127,11 @@ Return ONLY a JSON object, no prose, no code fences:
             f"\n\nYour previous answer was rejected: {last_err}. Return a different, valid topic.")
         try:
             obj = _extract_json(_run_gemini(prompt))
-            title = str(obj.get("title", "")).strip()
-            brief = str(obj.get("prompt_for_auto1", "")).strip()
+            t, b = obj.get("title"), obj.get("prompt_for_auto1")
+            if not isinstance(t, str) or not isinstance(b, str):
+                last_err = "title/prompt_for_auto1 must be strings"
+                continue
+            title, brief = t.strip(), b.strip()
             if not title or not brief:
                 last_err = "missing title or prompt_for_auto1"
                 continue
@@ -199,8 +202,15 @@ Reply with ONLY this JSON, no prose, no fences:
 "issues" must be empty when approved is true."""
         try:
             obj = _extract_json(_run_gemini(prompt, cwd=work))
-            issues = [str(i) for i in obj.get("issues", [])] if isinstance(obj.get("issues"), list) else []
-            approved = obj.get("approved") is True and not issues
+            approved, issues = obj.get("approved"), obj.get("issues")
+            # Strict schema validation — anything off-spec is a rejection (fail closed)
+            if not isinstance(approved, bool) or not isinstance(issues, list) \
+                    or not all(isinstance(i, str) for i in issues):
+                raise ValueError(f"response violates schema: {json.dumps(obj)[:300]}")
+            if approved and issues:
+                return {"approved": False, "issues": issues}
+            if not approved and not issues:
+                issues = ["Gemini rejected the video without listing issues; re-check math, overlaps, safe zones and motion"]
             return {"approved": approved, "issues": issues}
         except (RuntimeError, ValueError) as e:
             _log(f"verify failed: {e}")

@@ -81,6 +81,7 @@ jobs:
         run: |
           set -o pipefail
           claude -p "/auto-pipeline" \
+            --model sonnet \
             --mcp-config .mcp.json \
             --add-dir ./hyperframes-engine \
             --dangerously-skip-permissions \
