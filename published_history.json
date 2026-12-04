@@ -1,0 +1,4 @@
+{
+  "_schema": "reels[]: {id, title, concept, produced_at (ISO-8601, Asia/Amman), published_at (null until posted), caption_hash?}",
+  "reels": []
+}

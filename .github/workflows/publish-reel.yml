@@ -1,0 +1,116 @@
+name: Publish Reel to Instagram
+
+# 06:00 and 18:00 Asia/Amman (UTC+3, no DST) == 03:00 and 15:00 UTC
+on:
+  schedule:
+    - cron: "0 3,15 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: latest-approved-reel
+  GRAPH: https://graph.facebook.com/v21.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch approved Reel from release
+        id: fetch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "No '$RELEASE_TAG' release yet — nothing to publish."; echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p dl && gh release download "$RELEASE_TAG" -p metadata.json -D dl --clobber
+          gh release download "$RELEASE_TAG" -p published_id.txt -D dl --clobber 2>/dev/null || true
+          ID=$(jq -r .id dl/metadata.json)
+          if [ -f dl/published_id.txt ] && [ "$(cat dl/published_id.txt)" = "$ID" ]; then
+            echo "Reel $ID was already published — skipping."; echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Direct public asset URL (repo must be public for Meta to fetch it)
+          VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/video.mp4"
+          CAPTION=$(jq -r '.caption + "\n\n" + (.hashtags | join(" "))' dl/metadata.json)
+          {
+            echo "ready=true"; echo "id=$ID"; echo "video_url=$VIDEO_URL"
+            echo "caption<<EOF_CAPTION"; echo "$CAPTION"; echo "EOF_CAPTION"
+          } >> "$GITHUB_OUTPUT"
+          echo "Approved Reel: $ID"; echo "Video URL: $VIDEO_URL"
+
+      - name: Check Meta credentials
+        id: creds
+        if: steps.fetch.outputs.ready == 'true'
+        env:
+          TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$IG_ID" ]; then
+            echo "✅ Reel '${{ steps.fetch.outputs.id }}' is approved and awaiting Instagram credentials."
+            echo "   Add INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_BUSINESS_ACCOUNT_ID (see SETUP_SECRETS.md). Video: ${{ steps.fetch.outputs.video_url }}"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish via Meta Graph API
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
+          VIDEO_URL: ${{ steps.fetch.outputs.video_url }}
+          CAPTION: ${{ steps.fetch.outputs.caption }}
+        run: |
+          set -euo pipefail
+          # 1) create REELS container
+          RESP=$(curl -sS -X POST "$GRAPH/$IG_ID/media" \
+            --data-urlencode "media_type=REELS" \
+            --data-urlencode "video_url=$VIDEO_URL" \
+            --data-urlencode "caption=$CAPTION" \
+            --data-urlencode "share_to_feed=true" \
+            --data-urlencode "access_token=$TOKEN")
+          CID=$(echo "$RESP" | jq -r '.id // empty')
+          [ -n "$CID" ] || { echo "::error::Container creation failed: $(echo "$RESP" | jq -c '.error // .')"; exit 1; }
+          echo "Container: $CID"
+          # 2) poll until processing finished (up to ~10 min)
+          for i in $(seq 1 60); do
+            ST=$(curl -sS "$GRAPH/$CID" --get --data-urlencode "fields=status_code,status" \
+              --data-urlencode "access_token=$TOKEN")
+            CODE=$(echo "$ST" | jq -r '.status_code // "UNKNOWN"')
+            echo "[$i] status=$CODE"
+            [ "$CODE" = "FINISHED" ] && break
+            if [ "$CODE" = "ERROR" ] || [ "$CODE" = "EXPIRED" ]; then echo "::error::$(echo "$ST" | jq -c .)"; exit 1; fi
+            sleep 10
+          done
+          [ "$CODE" = "FINISHED" ] || { echo "::error::Timed out waiting for container"; exit 1; }
+          # 3) publish
+          PUB=$(curl -sS -X POST "$GRAPH/$IG_ID/media_publish" \
+            --data-urlencode "creation_id=$CID" --data-urlencode "access_token=$TOKEN")
+          MID=$(echo "$PUB" | jq -r '.id // empty')
+          [ -n "$MID" ] || { echo "::error::Publish failed: $(echo "$PUB" | jq -c '.error // .')"; exit 1; }
+          echo "🎉 Published media id $MID"
+          echo "$MID" > media_id.txt
+
+      - name: Mark as published (release marker + history)
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ID: ${{ steps.fetch.outputs.id }}
+        run: |
+          echo -n "$ID" > published_id.txt
+          gh release upload "$RELEASE_TAG" published_id.txt --clobber
+          jq --arg id "$ID" --arg ts "$(date -Iseconds)" \
+            '(.reels[] | select(.id==$id) | .published_at) = $ts' published_history.json > h.tmp && mv h.tmp published_history.json
+          git config user.name "mae-reel-bot"; git config user.email "mae-reel-bot@users.noreply.github.com"
+          git add published_history.json
+          git diff --cached --quiet || git commit -m "chore: mark reel $ID published"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done

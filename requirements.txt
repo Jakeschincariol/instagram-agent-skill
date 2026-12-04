@@ -1,0 +1,2 @@
+# FastMCP lives at mcp.server.fastmcp only in mcp 1.x (renamed MCPServer in 2.x)
+mcp>=1.2,<2
