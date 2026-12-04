@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 *.tmp
+
+hyperframes-engine/
+pipeline.log
+node_modules/

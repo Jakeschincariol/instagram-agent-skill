@@ -1,0 +1,131 @@
+name: Produce & Verify Reel
+
+# 04:00 and 16:00 Asia/Amman (UTC+3, no DST) == 01:00 and 13:00 UTC
+on:
+  schedule:
+    - cron: "0 1,13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: produce-and-verify
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # releases + history commit
+
+env:
+  TZ: Asia/Amman
+  RELEASE_TAG: latest-approved-reel
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check required secrets
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          missing=0
+          for v in CLAUDE_CODE_OAUTH_TOKEN GEMINI_API_KEY GH_PAT; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v (see SETUP_SECRETS.md)"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+
+      - name: Clone hyperframes engine
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_PAT}@github.com/mae-academy/hyperframes.git" hyperframes-engine
+          # Expose engine slash commands (e.g. /auto-1) to Claude Code without overwriting ours
+          if [ -d hyperframes-engine/.claude/commands ]; then
+            mkdir -p .claude/commands
+            cp -n hyperframes-engine/.claude/commands/*.md .claude/commands/ || true
+          fi
+          # Don't let the engine's credentialed remote leak into later steps/artifacts
+          git -C hyperframes-engine remote set-url origin https://github.com/mae-academy/hyperframes.git
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          npm install -g @google/gemini-cli @anthropic-ai/claude-code
+          pip install -r requirements.txt
+          # Engine dependencies (auto-detect package manager)
+          cd hyperframes-engine
+          if [ -f pnpm-lock.yaml ]; then npm i -g pnpm && pnpm install --frozen-lockfile;
+          elif [ -f package-lock.json ]; then npm ci;
+          elif [ -f package.json ]; then npm install; fi
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f package.json ] && grep -q '"playwright\|"puppeteer' package.json; then npx --yes playwright install --with-deps chromium || true; fi
+
+      - name: Run /auto-pipeline with Claude Code
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ENGINE_DIR: ${{ github.workspace }}/hyperframes-engine
+        run: |
+          set -o pipefail
+          claude -p "/auto-pipeline" \
+            --model sonnet \
+            --mcp-config .mcp.json \
+            --add-dir ./hyperframes-engine \
+            --dangerously-skip-permissions \
+            --max-turns 200 \
+            --output-format text 2>&1 | tee pipeline.log
+          grep -q '^PIPELINE OK:' pipeline.log || { echo "::error::Pipeline did not report success"; exit 1; }
+
+      - name: Validate outputs
+        run: |
+          test -s ready_to_publish/video.mp4
+          python3 - <<'PY'
+          import json
+          m = json.load(open("ready_to_publish/metadata.json"))
+          for k in ("id", "title", "caption", "hashtags"):
+              assert m.get(k), f"metadata.json missing {k}"
+          json.load(open("published_history.json"))
+          PY
+          ffprobe -v error -show_entries stream=width,height,duration -of default=nw=1 ready_to_publish/video.mp4
+
+      - name: Upload to release "latest-approved-reel" (overwrite assets)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ID=$(python3 -c "import json;print(json.load(open('ready_to_publish/metadata.json'))['id'])")
+          TITLE=$(python3 -c "import json;print(json.load(open('ready_to_publish/metadata.json'))['title'])")
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --title "Latest approved Reel" \
+              --notes "Auto-updated by produce-and-verify. Always holds the newest QA-approved Reel." --latest=false
+          fi
+          gh release upload "$RELEASE_TAG" ready_to_publish/video.mp4 ready_to_publish/metadata.json --clobber
+          gh release edit "$RELEASE_TAG" --notes "Reel \`$ID\` — $TITLE (approved $(date -Iseconds))"
+
+      - name: Commit updated history
+        run: |
+          git config user.name "mae-reel-bot"
+          git config user.email "mae-reel-bot@users.noreply.github.com"
+          git add published_history.json topics_backlog.md
+          git diff --cached --quiet || git commit -m "chore: record produced reel $(python3 -c "import json;print(json.load(open('ready_to_publish/metadata.json'))['id'])")"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
+
+      - name: Upload pipeline log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-log
+          path: pipeline.log
+          if-no-files-found: ignore
