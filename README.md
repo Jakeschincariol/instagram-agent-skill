@@ -158,6 +158,12 @@ python3 detect.py draft.txt                  # score it, five checks
 python3 detect.py before.txt after.txt       # prove the delta
 ```
 
+Run `humanize.py` now, within your browser:
+
+[![Run now](https://env.now/badges/run-now.svg)](https://env.now/bash+python/gh/Jakeschincariol/instagram-agent-skill?entrypoint=skills/ig-human/humanize.py)
+
+Paste a draft into the terminal, press Enter, then Ctrl-D to print the cleaned text.
+
 **What comes out automatically:**
 
 - **Invisible characters.** Zero-width spaces and joiners, word joiners, soft
