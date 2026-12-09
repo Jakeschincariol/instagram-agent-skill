@@ -154,6 +154,11 @@ def pass_lexical(text, lex):
     text = text.replace("...", "\x00ELL\x00")          # protect real ellipses
     text = re.sub(r"\.\s*\.+", ".", text)
     text = re.sub(r"([!?])\s*\.", r"\1", text)
+    # A deleted closer can leave its connector behind ("stop scrolling and follow
+    # for more!" -> "and!"). Drop the connector, then the full stop it leaves.
+    # shortcut: only these connectors, a bare "so" is too common to strip, upgrade if it bites.
+    text = re.sub(r"[ \t]+\b(?:and|or|but|plus|also|then)\s*(?=[.!?])", "", text, flags=re.I)
+    text = re.sub(r"\.\s*([!?])", r"\1", text)
     text = text.replace("\x00ELL\x00", "...")
     text = re.sub(r"(?m)^[ \t]+$", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
