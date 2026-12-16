@@ -1,0 +1,37 @@
+{
+  "nota": "20 hook buoni e 10 volutamente scarsi, in italiano parlato, per attività locali. Scritti a mano per questo test, prima di guardare i punteggi di hookscore.py. NON sono hook veri presi da account reali: il test misura se lo script separa un hook scritto bene da uno scritto male, non se prevede le visualizzazioni. Numeri e nomi sono di fantasia.",
+  "buoni": [
+    "Ho perso 600 euro a ottobre per gli appuntamenti saltati.",
+    "Smetti di lavarti i capelli tutti i giorni.",
+    "Nessun barbiere te lo dice: la sfumatura dura tre settimane.",
+    "Questa barba ha richiesto 40 minuti e un panno bollente.",
+    "Il martedì mattina non viene nessuno. Ecco cosa abbiamo fatto.",
+    "Le sagne con i ceci le facciamo solo il giovedì, e finiscono alle nove.",
+    "Non ti serve lo shampoo da 30 euro.",
+    "Da gennaio il taglio costa due euro in più. Ti spiego perché.",
+    "Abbiamo venduto 200 pizze in una sera senza fare pubblicità.",
+    "Stai asciugando i capelli al contrario, e non è colpa tua.",
+    "Cera o pasta? Le ho usate un mese ciascuna.",
+    "Questa signora non tagliava i capelli da tre anni.",
+    "Su 100 clienti di ottobre, 62 sono arrivati da Instagram.",
+    "Il cliente non ha sempre ragione. Sulla riga laterale, mai.",
+    "Ho fatto la gavetta otto anni a Milano. Qui faccio il contrario.",
+    "Copiati il messaggio che mando a chi non si presenta.",
+    "Se la barba ti prude dopo tre giorni, guarda qui.",
+    "Tre errori che rovinano la piega. Il secondo lo fai stamattina.",
+    "\"Da voi costa troppo.\" Va bene, ti faccio vedere cosa paghi.",
+    "Venerdì ho rifatto lo stesso taglio a padre e figlio, 40 anni di differenza."
+  ],
+  "scarsi": [
+    "Ciao ragazzi, oggi vi parlo di come curare la barba.",
+    "In questo video vi mostro il nostro salone.",
+    "Oggi vi parlo di un argomento molto importante per tutti.",
+    "La bellezza è un viaggio che inizia da dentro.",
+    "Benvenuti nel nostro ristorante, dove la tradizione incontra l'innovazione.",
+    "Volevo condividere con voi alcune riflessioni sul mondo dei capelli e su quanto sia importante prendersi cura di sé ogni giorno.",
+    "Il nostro team di professionisti è sempre a vostra disposizione.",
+    "Qualità, passione e professionalità al vostro servizio.",
+    "Un altro bellissimo lavoro uscito dal nostro salone.",
+    "Che ne pensate di questo taglio?"
+  ]
+}

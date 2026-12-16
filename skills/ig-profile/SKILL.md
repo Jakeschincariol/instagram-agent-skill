@@ -1,82 +1,102 @@
 ---
 name: ig-profile
 description: >-
-  Score an Instagram profile out of 100 against a 12-part rubric and rewrite
-  the parts that lose points - name field, bio, link, highlights, pinned three,
-  grid. Use when the user says "optimize my profile", "fix my bio", "score my
-  Instagram", "why don't people follow me", or pastes their profile and asks how
-  it reads.
+  Dà un punteggio su 100 a un profilo Instagram con una griglia di 12 voci e
+  riscrive in italiano le parti che perdono punti: campo nome, bio, link,
+  storie in evidenza, i tre post fissati, griglia. Pensata anche per attività
+  locali (orari, indirizzo, prenotazioni). Usala quando l'utente dice
+  "sistemami il profilo", "migliora la bio", "scrivimi la bio", "dai un voto al
+  mio Instagram", "perché non mi seguono", o incolla il profilo e chiede come
+  si legge.
 ---
 
 # ig-profile
 
-Almost everybody optimises the wrong thing here. The profile is not a
-storefront people browse. It is a **decision screen**, arrived at from one
-reel, and it gets about three seconds to answer one question: is there more of
-that here, and is it for me.
+Quasi tutti ottimizzano la cosa sbagliata. Il profilo non è una vetrina in cui
+si passeggia. È **una schermata di decisione**, a cui si arriva da un reel, e ha
+circa tre secondi per rispondere a una domanda: qui c'è altro come quello, ed è
+per me? Per un negozio locale la domanda ha un pezzo in più: e posso andarci?
+Rispondi sempre in italiano.
 
-## Input
+## Cosa serve
 
-Ask the user to paste or screenshot: the name field, the handle, the bio, what
-the link points to, the highlight names, what is pinned, and the first nine
-grid covers. A screenshot of the top of the profile plus the first two grid
-rows is enough for a first pass.
+Chiedi all'utente di incollare o fare uno screenshot di: campo nome, nome
+utente, bio, dove porta il link, nomi delle storie in evidenza, cosa è fissato
+in alto, e le prime nove copertine della griglia. Per un'attività locale anche
+categoria, indirizzo, orari e pulsanti di contatto. Uno screenshot della parte
+alta del profilo più le prime due righe della griglia bastano per un primo giro.
 
-Do not log into Instagram on their behalf.
+Non fare l'accesso a Instagram al posto suo.
 
-## Score it
+## Il punteggio
 
-Read `rubric.json` in this folder. Twelve items, 100 points, each with what
-full marks looks like and how it usually fails. Score every item, show the
-table, give the total. Be honest. Most profiles land in the 30s and 40s on the
-first pass and a generous score is useless.
+Leggi `rubric.json` in questa cartella. Dodici voci, 100 punti, ognuna con com'è
+il punteggio pieno e come di solito si sbaglia. Valuta ogni voce, mostra la
+tabella, dai il totale. Sii onesto. Quasi tutti i profili al primo giro stanno
+tra 30 e 49, e un voto generoso non serve a niente.
 
 ```
-PROFILE SCORE  38/100
+PUNTEGGIO PROFILO  38/100
 
-  name field       2/12   name only, no words anyone searches
-  bio first line   3/12   three nouns and a coffee emoji
-  pinned three     0/10   nothing pinned
-  highlights       2/8    "Random", "Life", "2023"
-  grid legibility  4/8    six of nine covers are a face mid-sentence
+  campo nome        2/12   solo il nome, nessuna parola che qualcuno cerca
+  prima riga bio    3/12   "Passione | Qualità | Professionalità ✂️"
+  tre in evidenza   0/10   niente fissato
+  storie evidenza   2/8    "Varie", "Noi", "2023"
+  griglia leggibile 4/8    sei copertine su nove sono una faccia a metà parola
   ...
 ```
 
-## Then rewrite, in this order
+## Poi riscrivi, in quest'ordine
 
-Fix in descending order of points lost. Do not rewrite everything at once, the
-user has to actually go and change each of these.
+Sistema in ordine di punti persi, dal più grande. Non riscrivere tutto insieme:
+l'utente deve andare a cambiare ogni campo a mano.
 
-**1. The name field (30 characters).** The bold line under the photo, not the
-handle. This is the field Instagram search matches against, and most accounts
-put a name in it and nothing else. Format that works:
-`{Name} | {what you do, in searched words}`. Give three options.
+**1. Il campo nome (30 caratteri).** La riga in grassetto sotto la foto, non il
+nome utente. È il campo che la ricerca di Instagram confronta, e quasi tutti ci
+mettono un nome e basta. Formato che funziona per un'attività locale:
+`{Nome} | {mestiere} {città}`, per esempio `Barberia Rossi | Barbiere Chieti`.
+Dai tre opzioni, contando i caratteri.
 
-**2. Bio line one.** Who this is for and what changes. Not a job title, not
-adjectives, not a pipe-separated list of identities. The rest of the 150
-characters carries one piece of proof or one plain offer.
+**2. La prima riga della bio.** Per chi è e cosa cambia. Per un negozio: cosa
+fai, dove, per chi. Non una qualifica, non aggettivi, non una lista di
+identità separate da sbarre. Il resto dei 150 caratteri porta una prova o
+un'offerta chiara: "Solo su appuntamento", "Aperti anche il lunedì",
+l'indirizzo se il pulsante non c'è.
 
-**3. The pinned three.** Three slots, three different jobs: the best proof, the
-clearest explanation of the offer, the best introduction to the person. This is
-the highest-leverage fix on the whole profile and it takes four taps. An
-unpinned grid shows whatever was posted last, which is a coin flip.
+**3. I tre fissati in alto.** Tre posti, tre lavori diversi: la prova migliore
+(un prima/dopo, una recensione), la spiegazione più chiara dell'offerta
+(listino, come prenotare), la presentazione migliore di chi lavora lì. È la
+correzione che rende di più in tutto il profilo e richiede quattro tocchi. Una
+griglia senza post fissati mostra l'ultima cosa pubblicata, che è come tirare
+una moneta.
 
-**4. Highlights.** Four to six, named for the questions a buyer asks: Pricing,
-Results, How it works, About. Not "Random". Delete the rest.
+**4. Storie in evidenza.** Da quattro a sei, con il nome delle domande che fa un
+cliente: Prezzi, Lavori, Prenota, Dove siamo, Staff. Non "Varie". Cancella le
+altre.
 
-**5. The link.** One destination that matches what the bio just promised. Five
-are allowed; two is already a menu and a menu converts worse than a door.
+**5. Il link.** Una destinazione che corrisponde a quello che la bio ha appena
+promesso: per un negozio quasi sempre la pagina delle prenotazioni o WhatsApp.
+Se ne possono mettere cinque; due sono già un menù, e un menù converte peggio
+di una porta.
 
-**6. Grid covers.** The first nine at thumbnail size. Reel covers get chosen,
-not left as whatever frame one was. Four words of text on a cover makes a grid
-readable in one glance.
+**6. Le copertine della griglia.** Le prime nove, in miniatura. Le copertine dei
+reel si scelgono, non si lasciano sul primo fotogramma. Quattro parole di testo
+su una copertina rendono la griglia leggibile a colpo d'occhio.
+
+## Regole
+
+- **Mai inventare dati del negozio.** Orari, indirizzo, prezzi, telefono, anni
+  di attività: se l'utente non li ha dati, `{{orari}}`, `{{indirizzo}}`.
+- **I caratteri si contano.** Campo nome 30, bio 150. Scrivi il conteggio accanto
+  a ogni proposta.
 
 ## Output
 
-Score table, then the rewrites as copy-ready blocks in fix-first order, each
-run through `/ig-human`. Re-score at the end and show the delta honestly. If
-the rewrite reaches 84 and not 98, say 84, and say what the rest needs, which
-is usually a grid, a story habit and a pinned post that does not exist yet.
-None of that is a rewrite.
+Tabella dei punteggi, poi le riscritture come blocchi pronti da copiare, in
+ordine di priorità, ognuna passata da `/ig-human`. Alla fine rivaluta e mostra
+la differenza onestamente. Se la riscrittura arriva a 84 e non a 98, di' 84, e
+di' cosa serve per il resto, che di solito è una griglia, l'abitudine alle
+storie e un post fissato che ancora non esiste. Niente di tutto questo è una
+riscrittura.
 
-Nothing is saved to Instagram by this skill. The user edits each field.
+Questa skill non salva niente su Instagram. L'utente modifica ogni campo.

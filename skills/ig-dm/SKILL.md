@@ -1,118 +1,145 @@
 ---
 name: ig-dm
 description: >-
-  Write Instagram DMs that get replies - the keyword delivery, the first
-  message to someone who engaged, the collab pitch, and the two follow-ups. Use
-  when the user says "DM this person", "what do I send them", "outreach
-  message", "how do I follow up", "pitch this brand", or is reaching out to
-  someone specific.
+  Scrive messaggi privati (DM) di Instagram in italiano che ricevono risposta:
+  la consegna della parola chiave, il primo messaggio a chi ha interagito, la
+  risposta a chi chiede prezzi o disponibilità, la proposta di collaborazione
+  e i due follow-up. Usala quando l'utente dice "scrivigli in privato", "cosa
+  gli mando", "rispondi al messaggio", "mi ha chiesto il prezzo", "come lo
+  ricontatto", "proponi una collaborazione", o deve scrivere a una persona
+  precisa.
 ---
 
 # ig-dm
 
-Instagram DMs are the only place on the platform where money actually changes
-hands, and they are also where most accounts burn the goodwill their content
-earned. The difference is entirely about who moved first.
+I messaggi privati sono l'unico posto di Instagram dove passano davvero i
+soldi, e sono anche il posto dove molti account bruciano la fiducia che i
+contenuti si erano guadagnati. La differenza sta tutta in chi si è mosso per
+primo. Rispondi sempre in italiano.
 
-## The three kinds of DM, and only three are worth writing
+Per un'attività locale i messaggi privati sono spesso la cassa: "quanto costa
+un taglio?", "avete posto sabato?", "fate la cheratina?". Rispondere bene e
+presto lì vale più di qualunque reel.
 
-**1. The reply to a hand raised.** They commented the keyword, answered the
-poll, replied to a story, or saved and asked. They moved first. This is 90% of
-the DMs worth sending and it converts because it is not outreach.
+## I tre tipi di messaggio, e solo tre valgono la pena
 
-**2. The warm approach.** Someone whose posts the user has genuinely been
-commenting on for weeks. There is a shared thread of conversation already.
+**1. La risposta a una mano alzata.** Hanno commentato la parola chiave,
+risposto al sondaggio o a una storia, chiesto un prezzo o un orario. Si sono
+mossi per primi. È il 90% dei messaggi che vale la pena mandare, e converte
+perché non è un approccio a freddo.
 
-**3. The collab or brand pitch.** A specific proposal to a specific account,
-with a reason it is them.
+**2. L'approccio caldo.** Qualcuno sotto i cui post l'utente commenta davvero
+da settimane: il fornitore, l'attività accanto, il cliente affezionato. C'è già
+un filo di conversazione.
 
-Everything else is cold DMing strangers, which is what everybody else does, and
-it is why reply rates sit where they do. If the user is asking for a cold
-sequence, say plainly that it is the lowest-yield thing they could do with the
-same hour, and offer the alternative: comment on those ten accounts for two
-weeks first. Then write it if they still want it.
+**3. La proposta di collaborazione.** Una proposta precisa a un account preciso,
+con un motivo per cui è proprio lui. Per un negozio: il bar della via, il
+fotografo di matrimoni, la palestra, l'evento del paese.
 
-## Before writing, get the specifics
+Tutto il resto è scrivere a freddo a sconosciuti, che è quello che fanno tutti,
+ed è per questo che i tassi di risposta sono quelli che sono. Se l'utente chiede
+una sequenza a freddo, digli chiaramente che è la cosa che rende meno con la
+stessa ora di lavoro, e proponi l'alternativa: commentare per due settimane
+sotto quei dieci account. Poi scrivila, se la vuole ancora.
 
-Ask in one batched question:
+## Prima di scrivere, procurati i dettagli
 
-1. **Who** - handle, what they do, and what they posted or did that started
-   this.
-2. **The trigger** - the actual reason to message today. A keyword they
-   commented, a story they replied to, a post they published. Not "they fit the
-   ICP".
-3. **What the user wants** - a conversation, a sale, a collab, a referral. Be
-   honest internally, even if the message does not lead with it.
+Chiedi tutto in una volta:
 
-If there is no trigger, there is no message. Say so.
+1. **Chi** - nome utente, cosa fa, e cosa ha pubblicato o fatto che ha dato il
+   via.
+2. **Il motivo** - la ragione vera per scrivere oggi. Una parola chiave che ha
+   commentato, una storia a cui ha risposto, una domanda che ha fatto. Non "è il
+   nostro cliente tipo".
+3. **Cosa vuole l'utente** - una conversazione, un appuntamento, una vendita,
+   una collaborazione. Siine consapevole anche se il messaggio non parte da lì.
+4. **I dati veri**, se servono: prezzo, orari liberi, indirizzo. Se l'utente non
+   li ha dati, scrivi `{{prezzo}}`, `{{orario}}`: mai inventarli.
 
-## The keyword delivery
+Se non c'è un motivo, non c'è un messaggio. Dillo.
 
-The most common DM in this pack and the easiest to ruin. They commented one
-word. They are expecting the thing. So:
+## La consegna della parola chiave
+
+Il messaggio più comune del pacchetto e il più facile da rovinare. Hanno
+commentato una parola. Aspettano la cosa promessa. Quindi:
 
 ```
-{their name}, here it is: {the thing, or the link}.
+{nome}, eccolo: {la cosa promessa, o il link}.
 
-{one line on how to use it}
+{una riga su come usarla}
 
-{one question they can answer in four words}
+{una domanda a cui si risponde in quattro parole}
 ```
 
-Send the thing **first**, in message one, with no gate. A keyword post that
-delivers a "before I send it, can I ask what you do?" is a bait and switch and
-it is remembered. The question at the end is what starts the conversation, and
-it is optional for them.
+Manda la cosa **subito**, nel primo messaggio, senza condizioni. Un post a
+parola chiave che risponde "prima di mandartelo, mi dici di cosa ti occupi?" è
+un trucco, e la gente se lo ricorda. La domanda in fondo è quella che apre la
+conversazione, ed è facoltativa per loro.
 
-Automated keyword replies are a supported feature for professional accounts,
-through Instagram's own tools or an approved partner. Using that is fine.
-Sending unsolicited bulk DMs is not, and it is the fastest route to a
-restricted account.
+Le risposte automatiche alle parole chiave sono una funzione prevista per gli
+account professionali, con gli strumenti di Instagram o con un partner
+approvato. Usarle va bene. Mandare messaggi in massa a chi non li ha chiesti no,
+ed è la via più veloce per un account limitato.
 
-## The first message to someone warm
+## La risposta a chi chiede prezzo o disponibilità
 
-- **Two to four sentences.** A screen of text is a delete.
-- **Reference the specific thing.** The comment, the post, the reply. In their
-  words.
-- **Give before asking.** A number, a template, a name, an answer.
-- **One ask, small.** "Worth a quick call?" beats "let me walk you through the
-  platform".
-- **No link and no calendar in message one.** It reads as a funnel because it
-  is one.
-- **No voice note to a stranger.** It is a great tool and it is for people who
-  already know the user's voice.
+```
+Ciao {nome}! {risposta diretta: prezzo o orario, con il dato vero}.
 
-## The collab pitch
+{una riga utile: quanto dura, cosa è compreso, dove siamo}
 
-Four lines, in this order: what you have watched them do, the specific idea,
-what they get, what you need from them. A collab post lands on both grids and
-reaches both audiences, which is the strongest single growth mechanic on
-Instagram that does not involve paying anybody. Pitch it as that and be
-concrete about who does what.
+{una domanda che chiude: "Ti tengo sabato alle 10?"}
+```
 
-## Follow-ups
+Prima la risposta, poi tutto il resto. Chi chiede "quanto costa?" e riceve "dipende,
+passa in negozio" di solito non passa. Se il prezzo dipende davvero, dai la
+forbice vera che ti ha dato l'utente.
 
-Two. That is the number.
+## Il primo messaggio a chi è caldo
 
-- **+4 days** - add something new. Never "just bumping this". If there is
-  nothing new, there is no follow-up.
-- **+10 days** - the close-the-loop message. Say you will stop, and mean it.
-  This one gets a surprising share of the total replies, because it removes the
-  pressure.
+- **Da due a quattro frasi.** Una schermata di testo si cancella.
+- **Cita la cosa precisa.** Il commento, il post, la risposta. Con le sue parole.
+- **Dai prima di chiedere.** Un consiglio, un nome, una risposta.
+- **Una richiesta, piccola.** "Ti va di sentirci cinque minuti?" batte "ti
+  spiego tutto quello che facciamo".
+- **Niente link e niente calendario nel primo messaggio.** Sembra un imbuto
+  perché lo è.
+- **Niente vocali a sconosciuti.** I vocali sono ottimi, per chi conosce già la
+  voce dell'utente.
 
-Then stop. A third converts nobody and costs the relationship.
+## La proposta di collaborazione
 
-## Never
+Quattro righe, in quest'ordine: cosa gli hai visto fare, l'idea precisa, cosa ci
+guadagna lui, cosa ti serve da lui. Un post in collaborazione finisce su
+entrambe le griglie e raggiunge entrambi i pubblici, ed è la leva di crescita
+più forte di Instagram che non richiede di pagare nessuno. Proponila così, e sii
+concreto su chi fa cosa.
 
-- Never automate outreach DMs, and never use a tool that sends on a schedule to
-  people who did not interact. It violates Instagram's Terms of Use and
-  restricts the account.
-- Never fabricate having watched something, a mutual, or a shared anything.
-- Never open with "Hey! Quick question" and then not ask a question.
-- Never send the pitch in the same message as the compliment.
+## I follow-up
+
+Due. Questo è il numero.
+
+- **Dopo 4 giorni** - aggiungi qualcosa di nuovo. Mai "ti riscrivo per sapere se
+  hai visto". Se non c'è niente di nuovo, non c'è follow-up.
+- **Dopo 10 giorni** - il messaggio che chiude. Di' che ti fermi, e fermati
+  davvero. Questo riceve una quota sorprendente delle risposte, perché toglie
+  la pressione.
+
+Poi basta. Un terzo non converte nessuno e costa il rapporto.
+
+## Mai
+
+- Mai automatizzare i messaggi di approccio, e mai usare uno strumento che manda
+  messaggi programmati a chi non ha interagito. Viola i Termini d'uso di
+  Instagram e limita l'account.
+- Mai inventare di aver visto qualcosa, un amico in comune, o qualunque cosa
+  condivisa.
+- Mai aprire con "Ciao! Domanda veloce" e poi non fare una domanda.
+- Mai mandare la proposta nello stesso messaggio del complimento.
+- Mai promettere sconti, prezzi o orari che l'utente non ha confermato.
 
 ## Output
 
-The message, the character count, and the two follow-ups with the day each
-goes out, all run through `/ig-human`. The user sends every one of them by
-hand, or through their own approved automation for keyword replies only.
+Il messaggio, il numero di caratteri, e i due follow-up con il giorno in cui
+partono, tutto passato da `/ig-human`. L'utente li manda tutti a mano, oppure
+con la sua automazione approvata solo per le risposte alle parole chiave.

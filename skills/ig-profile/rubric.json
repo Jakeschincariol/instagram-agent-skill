@@ -1,79 +1,79 @@
 {
-  "version": "1.0",
+  "version": "1.0-it",
   "total": 100,
-  "note": "Twelve items. Score each honestly - a generous score helps nobody. Most first-pass profiles land in the 30s and 40s. The weighting is deliberate: the name field, the first bio line and the pinned three are worth more than the photo, because they are what a stranger who arrived from one reel actually processes before deciding to follow.",
+  "note": "Dodici voci. Dai un punteggio onesto a ciascuna: un voto generoso non aiuta nessuno. Quasi tutti i profili al primo giro stanno tra 30 e 49. I pesi sono voluti: il campo nome, la prima riga della bio e i tre post in evidenza valgono più della foto, perché sono quello che uno sconosciuto arrivato da un reel guarda davvero prima di decidere se seguire. Esempi pensati per attività locali.",
   "items": [
     {
       "id": "name_field",
       "points": 12,
-      "full_marks": "The name field (30 characters, the bold line, not the handle) carries the name plus what they do in words people search: 'Dana Ruiz | Proposal templates'. This field is indexed by Instagram search and most accounts waste it on a name alone.",
-      "common_fail": "Just a name, or a name with an emoji."
+      "full_marks": "Il campo nome (30 caratteri, la riga in grassetto, non il nome utente) contiene il nome più cosa fai, con le parole che la gente cerca: 'Barberia Rossi | Barbiere Chieti'. È il campo che la ricerca di Instagram indicizza e quasi tutti lo sprecano con il solo nome.",
+      "common_fail": "Solo il nome, o il nome con un'emoji."
     },
     {
       "id": "bio_first_line",
       "points": 12,
-      "full_marks": "Line one names who this is for and what changes for them, in their words. Not a job title, not a list of adjectives, not three emoji separated by bars.",
-      "common_fail": "'Entrepreneur | Coffee lover | Dog dad'."
+      "full_marks": "La prima riga dice per chi è e cosa cambia per lui, con le sue parole. Per un'attività locale: cosa fai, dove sei, per chi. Non una qualifica, non una lista di aggettivi, non tre emoji separate da sbarre.",
+      "common_fail": "'Passione | Qualità | Professionalità ✂️'."
     },
     {
       "id": "bio_body",
       "points": 8,
-      "full_marks": "The rest of the 150 characters carries one piece of proof or one specific offer, and reads as sentences rather than a pipe-separated list.",
-      "common_fail": "Keyword soup, or blank space."
+      "full_marks": "Il resto dei 150 caratteri porta una prova o un'offerta precisa (orari, zona, 'solo su appuntamento'), e si legge come frasi, non come una lista separata da sbarre.",
+      "common_fail": "Un mucchio di parole chiave, o spazio vuoto."
     },
     {
       "id": "pinned_three",
       "points": 10,
-      "full_marks": "Three posts pinned to the top of the grid, doing three different jobs: the best proof, the clearest explanation of the offer, and the best introduction to the person. Not the three highest-view posts by accident.",
-      "common_fail": "Nothing pinned, so the top of the grid is whatever was posted last."
+      "full_marks": "Tre post fissati in cima alla griglia, con tre lavori diversi: la prova migliore (un prima/dopo, una recensione), la spiegazione più chiara dell'offerta (listino, come prenotare), e la presentazione migliore della persona o dello staff. Non i tre con più visualizzazioni per caso.",
+      "common_fail": "Niente in evidenza, quindi in cima alla griglia c'è l'ultima cosa pubblicata."
     },
     {
       "id": "link",
       "points": 8,
-      "full_marks": "One destination that matches what the bio just promised. Up to five links are allowed; more than two is a menu, and a menu converts worse than a door.",
-      "common_fail": "A link tree with eleven options, or no link at all."
+      "full_marks": "Una destinazione che corrisponde a quello che la bio ha appena promesso: per un negozio di solito la pagina delle prenotazioni o WhatsApp. Si possono mettere fino a cinque link; più di due è un menù, e un menù converte peggio di una porta.",
+      "common_fail": "Un albero di link con undici opzioni, o nessun link."
     },
     {
       "id": "highlights",
       "points": 8,
-      "full_marks": "Four to six highlights named for the questions a buyer actually asks: Pricing, Results, How it works, About. Covers consistent. Nothing older than a year sitting at the front.",
-      "common_fail": "'Random', 'Life', 'Faves', or 14 highlights in no order."
+      "full_marks": "Da quattro a sei storie in evidenza, con il nome delle domande che fa davvero un cliente: Prezzi, Lavori, Come prenotare, Dove siamo, Staff. Copertine coerenti. Niente di più vecchio di un anno in prima fila.",
+      "common_fail": "'Varie', 'Vita', 'Preferiti', o 14 storie in evidenza senza ordine."
     },
     {
       "id": "grid_legibility",
       "points": 8,
-      "full_marks": "The first nine covers are legible at thumbnail size and say what the account is about without a single tap. Reel covers are chosen deliberately, not left as frame one.",
-      "common_fail": "Nine covers of a face mid-word with no text."
+      "full_marks": "Le prime nove copertine si leggono in miniatura e dicono di cosa parla l'account senza toccare niente. Le copertine dei reel si scelgono apposta, non si lasciano sul primo fotogramma.",
+      "common_fail": "Nove copertine di una faccia a metà parola, senza testo."
     },
     {
       "id": "photo",
       "points": 6,
-      "full_marks": "Face fills roughly 60% of a circle that renders at about 40 pixels. Eyes visible, shot in the last two years, background not competing.",
-      "common_fail": "A full-body shot, a logo for a personal brand, or a photo taken at arm's length in a dark room."
+      "full_marks": "Per una persona: il viso riempie circa il 60% di un cerchio che si vede a circa 40 pixel, occhi visibili, foto degli ultimi due anni. Per un negozio: un logo leggibile a quella dimensione, o la facciata riconoscibile.",
+      "common_fail": "Una foto a figura intera, un logo illeggibile in piccolo, o una foto fatta col braccio teso in una stanza buia."
     },
     {
       "id": "handle",
       "points": 6,
-      "full_marks": "Readable, sayable out loud, and the same handle as the other platforms. No stacked underscores or numbers standing in for letters.",
-      "common_fail": "A handle nobody can spell after hearing it once."
+      "full_marks": "Leggibile, si dice ad alta voce, ed è lo stesso nome usato su Facebook, Google e WhatsApp Business. Niente trattini bassi in fila o numeri al posto delle lettere.",
+      "common_fail": "Un nome utente che nessuno sa scrivere dopo averlo sentito una volta."
     },
     {
       "id": "category_contact",
       "points": 6,
-      "full_marks": "Professional account with a category that matches the offer, and contact buttons that work. Email that is checked, not the one from 2019.",
-      "common_fail": "Personal account, so there are no insights and no contact button."
+      "full_marks": "Account professionale con una categoria che corrisponde all'attività, pulsanti di contatto che funzionano, indirizzo e orari giusti. Un telefono e un'email che qualcuno controlla.",
+      "common_fail": "Account personale, quindi niente statistiche e niente pulsante per contattare."
     },
     {
       "id": "recent_activity",
       "points": 10,
-      "full_marks": "Posted in the last seven days and replied to comments on the most recent post. An account that last posted in March reads as closed.",
-      "common_fail": "A five-week gap, or a wall of unanswered comments."
+      "full_marks": "Ha pubblicato negli ultimi sette giorni e ha risposto ai commenti dell'ultimo post. Un account che ha pubblicato l'ultima volta a marzo sembra un negozio chiuso.",
+      "common_fail": "Un buco di cinque settimane, o un muro di commenti senza risposta."
     },
     {
       "id": "story_presence",
       "points": 6,
-      "full_marks": "A story up right now, or at least most days. It is the difference between a profile and a person.",
-      "common_fail": "No ring, ever."
+      "full_marks": "Una storia attiva adesso, o almeno quasi tutti i giorni. È la differenza tra un profilo e una persona, o un negozio aperto.",
+      "common_fail": "Mai il cerchio colorato."
     }
   ]
 }

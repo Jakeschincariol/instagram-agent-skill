@@ -1,13 +1,23 @@
 {
-  "name": "instagram-agent",
-  "description": "Thirteen Claude skills that run an Instagram account: Reels off 26 hook formulas with a scored hook and a timed beat sheet, a research skill that finds what is working in your niche and ranks it by outlier multiple, captions linted against the feed truncation, carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing, audits, and a humanizer that strips the AI fingerprint before anything ships.",
-  "version": "1.0.0",
+  "name": "instagram-agent-it",
+  "description": "Versione italiana di instagram-agent (Jake Schincariol), pensata per piccole attività locali: tredici skill Claude per gestire un account Instagram. Reel da 26 formati di hook in italiano parlato con hook valutato e scaletta a sillabe, ricerca di cosa funziona nella nicchia, caption controllate sul taglio del feed con call to action italiane, caroselli, storie, punteggio del profilo, piano della settimana, commenti, risposte, messaggi, riuso dei contenuti, analisi, e un humanizer con lessico italiano che toglie l'impronta da AI.",
+  "version": "1.0.0-it",
   "author": {
     "name": "Jake Schincariol",
     "url": "https://opusjake.ai"
   },
-  "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill",
-  "repository": "https://github.com/Jakeschincariol/instagram-agent-skill",
+  "homepage": "https://github.com/Feeeerro/instagram-agent-skill-it",
+  "repository": "https://github.com/Feeeerro/instagram-agent-skill-it",
   "license": "MIT",
-  "keywords": ["instagram", "reels", "content", "writing", "humanizer", "social", "marketing"]
+  "keywords": [
+    "instagram",
+    "reels",
+    "content",
+    "writing",
+    "humanizer",
+    "social",
+    "marketing",
+    "italiano",
+    "attività locali"
+  ]
 }
