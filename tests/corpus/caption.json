@@ -1,0 +1,75 @@
+{
+  "nota": "10 caption italiane per attività locali, con le call to action che caption.py deve trovare ('richieste') e la parola chiave da tirare fuori ('parola'). Alcune sono trappole: frasi che sembrano una richiesta e non lo sono ('chi prenota entro domenica', 'ti mando la lista in privato'). Testi di fantasia.",
+  "caption": [
+    {
+      "id": "zaini",
+      "testo": "Abbiamo venduto 200 zaini in 3 giorni senza fare pubblicità.\n\nVuoi sapere come? Commenta ZAINO e ti mando la lista in privato.\n\n#zaini #chieti",
+      "richieste": ["parola chiave in privato"],
+      "parola": "ZAINO",
+      "keywords": {"zaini chieti": true, "negozio di zaini": false}
+    },
+    {
+      "id": "barbiere-sfumatura",
+      "testo": "La sfumatura bassa dura tre settimane, non sei.\n\nSe vuoi la guida per mantenerla a casa, scrivi \"sfumatura\" qui sotto.\n\n#barbierechieti #sfumatura",
+      "richieste": ["commenta una parola"],
+      "parola": "sfumatura",
+      "keywords": {"sfumatura bassa": true, "barbiere a Chieti": false}
+    },
+    {
+      "id": "barbiere-prenota",
+      "testo": "Sabato ho ancora due posti: alle 9:30 e alle 11.\n\nPrenota dal link in bio, ci vogliono 20 secondi.",
+      "richieste": ["prenota", "link in bio"],
+      "parola": null,
+      "keywords": {"posti sabato": false}
+    },
+    {
+      "id": "ristorante-chiama",
+      "testo": "Le sagne con i ceci il giovedì finiscono prima delle nove.\n\nPer tenertene un piatto chiamaci allo 0871 000000.",
+      "richieste": ["chiama"],
+      "parola": null,
+      "keywords": {"sagne e ceci": true, "ristorante chieti": false}
+    },
+    {
+      "id": "parrucchiere-salva",
+      "testo": "Tre cose che fanno durare la piega una settimana.\n\n1. Shampoo la sera, non la mattina.\n2. Federa di seta.\n3. Niente piastra il secondo giorno.\n\nSalvalo per la prossima volta che esci dal salone.",
+      "richieste": ["salva"],
+      "parola": null,
+      "keywords": {"durare la piega": true, "piega lunga": false}
+    },
+    {
+      "id": "pizzeria-tagga",
+      "testo": "Il lunedì siamo chiusi, il martedì l'impasto è di 48 ore.\n\nTagga chi ti porta sempre a mangiare la pizza il martedì.",
+      "richieste": ["condividi o tagga"],
+      "parola": null,
+      "keywords": {"pizza martedì": true}
+    },
+    {
+      "id": "listino-trappola",
+      "testo": "Da gennaio il taglio costa due euro in più.\n\nChi prenota entro domenica paga il prezzo di adesso. Ti spiego perché nel video.",
+      "richieste": [],
+      "parola": null,
+      "keywords": {"prezzo taglio": false, "taglio costa": true}
+    },
+    {
+      "id": "estetista-due-richieste",
+      "testo": "La pulizia del viso dura un'ora e la faccio io, non la macchina.\n\nScrivimi in DM per sapere il prezzo e seguimi per i consigli della settimana.",
+      "richieste": ["scrivimi in privato", "segui"],
+      "parola": null,
+      "keywords": {"pulizia viso": true}
+    },
+    {
+      "id": "bar-domanda",
+      "testo": "Abbiamo cambiato miscela a ottobre: adesso è 100% arabica.\n\nTu cosa preferivi, quella di prima o questa?",
+      "richieste": ["rispondi a una domanda"],
+      "parola": null,
+      "keywords": {"caffè arabica": false, "100% arabica": true}
+    },
+    {
+      "id": "palestra-saluto",
+      "testo": "Ciao a tutti! Eccoci con un nuovo post 💪💪🔥\n\nPassa a trovarci in palestra quando vuoi, ti aspettiamo!\n\n#palestra #fitness #viral #fyp #instagood #gym",
+      "richieste": ["vieni in negozio"],
+      "parola": null,
+      "keywords": {}
+    }
+  ]
+}

@@ -1,103 +1,113 @@
 ---
 name: ig-carousel
 description: >-
-  Build an Instagram carousel - the cover that earns the swipe, slide-by-slide
-  copy, and the 1080x1350 files to upload. Use when the user says "carousel",
-  "slides", "swipe post", "turn this into a carousel", or has a list-shaped or
-  step-shaped idea that would die as a single image.
+  Costruisce un carosello di Instagram in italiano: la copertina che fa
+  scorrere, il testo slide per slide e i file 1080x1350 da caricare. Usala
+  quando l'utente dice "carosello", "fammi un carosello", "slide", "post a
+  scorrimento", "trasformalo in un carosello", "listino in slide", o ha
+  un'idea a elenco o a passaggi che come foto singola morirebbe.
 ---
 
 # ig-carousel
 
-Carousels are the highest-dwell format on the grid, because a swipe is an
-interaction and a scroll is not. They also get a second chance: Instagram can
-show a carousel again starting from a later slide to someone who did not engage
-the first time, so slide two has to stand on its own as well.
+I caroselli sono il formato in cui la gente resta di più sulla griglia, perché
+scorrere è un'interazione e scrollare no. Hanno anche una seconda occasione:
+Instagram può mostrare di nuovo un carosello partendo da una slide successiva a
+chi non ha interagito la prima volta, quindi anche la seconda slide deve reggersi
+da sola. Rispondi sempre in italiano.
 
-The format rewards one idea broken into steps. It punishes a caption cut into
-pieces.
+Il formato premia un'idea divisa in passaggi. Punisce una caption tagliata a
+pezzi.
 
-## When to use it instead of a Reel
+## Quando usarlo al posto di un Reel
 
-Use a carousel when the idea has **sequence and needs to be re-read**: steps, a
-framework with parts, a before and after, a list worth screenshotting. Use a
-Reel when the idea has motion, a face, or a payoff that has to be seen
-happening.
+Usa un carosello quando l'idea ha **una sequenza e va riletta**: passaggi, uno
+schema in più parti, un prima e dopo, un elenco da salvare. Per un'attività
+locale: il listino spiegato, "come mantenere il taglio a casa in 4 passaggi",
+i 5 piatti del menù d'autunno, la settimana tipo dello staff. Usa un Reel quando
+l'idea ha movimento, una faccia, o un risultato che va visto mentre succede.
 
-If the idea is one claim, it is neither. Hand it to `/ig-reel` and say so.
+Se l'idea è un'affermazione sola, non è né l'uno né l'altro. Passala a
+`/ig-reel` e dillo.
 
-## Structure
+## Struttura
 
-6 to 10 slides. The cap is 20 and 20 is almost always a book nobody finishes.
-Under 5 and the swipe never starts.
+Da 6 a 10 slide. Il massimo è 20 e 20 sono quasi sempre un libro che nessuno
+finisce. Sotto le 5 non si comincia nemmeno a scorrere.
 
 ```
-1         COVER     the hook. 6 words or fewer, at a size that is legible in
-                    the grid at thumbnail. One line of promise under it.
-2         THE STAKE why this matters, in one sentence. This slide is also a
-                    second cover, so it cannot be setup.
-3 to N    ONE IDEA PER SLIDE. A headline of 3 to 7 words, at most 25 words
-                    under it. If a slide needs a paragraph, it is two slides.
-N+1       RECAP     the whole thing as a list. This is the screenshot slide.
-LAST      CTA       one action. Save, comment a keyword, or follow. One.
+1         COPERTINA  l'hook. 6 parole o meno, a una dimensione che si legge
+                     nella griglia in miniatura. Una riga di promessa sotto.
+2         LA POSTA   perché interessa, in una frase. Questa slide è anche una
+                     seconda copertina, quindi non può essere preparazione.
+3 - N     UN'IDEA PER SLIDE. Un titolo da 3 a 7 parole, al massimo 25 parole
+                     sotto. Se una slide ha bisogno di un paragrafo, sono due slide.
+N+1       RIEPILOGO  tutto quanto come elenco. È la slide da screenshot.
+ULTIMA    RICHIESTA  un'azione. Salva, commenta una parola, oppure prenota. Una.
 ```
 
-## Slide copy rules
+## Regole per il testo delle slide
 
-- **The cover is 80% of the result.** Six words. Big. Nothing on the deck saves
-  a cover nobody swipes.
-- **Design for the grid crop.** The profile grid crops to a portrait rectangle
-  that is taller than it is wide, and the exact ratio has moved more than once.
-  Build at 1080x1350 and keep the cover text well inside the middle, clear of
-  the outer 120 pixels on every side, and the crop stops mattering.
-- **Number the slides** (3/8). Completion goes up when people can see the end.
-- **No slide is a paragraph.** If it cannot be said in 25 words, split it.
-- **The recap slide is the one people screenshot and send.** Sends are the
-  strongest signal you can earn. Make it standalone and readable with no
-  context.
-- **The handle on every slide**, small, bottom corner. Screenshots travel
-  without you.
-- **Alt text on the cover at minimum.** It is read by screen readers and by
-  Instagram.
+- **La copertina è l'80% del risultato.** Sei parole. Grandi. Niente nel resto
+  del carosello salva una copertina che nessuno scorre.
+- **Progetta per il ritaglio della griglia.** La griglia del profilo ritaglia
+  un rettangolo verticale, e la proporzione esatta è cambiata più di una volta.
+  Costruisci a 1080x1350 e tieni il testo della copertina ben dentro il centro,
+  lontano dai 120 pixel esterni su ogni lato, così il ritaglio smette di contare.
+- **Numera le slide** (3/8). Quando si vede la fine, si arriva in fondo più spesso.
+- **Nessuna slide è un paragrafo.** Se non si dice in 25 parole, dividila.
+- **La slide di riepilogo è quella che la gente fotografa e manda.** Le
+  condivisioni sono il segnale più forte. Falla leggibile da sola, senza contesto.
+- **Il nome dell'account su ogni slide**, piccolo, in un angolo in basso. Gli
+  screenshot viaggiano senza di te.
+- **Prezzi e orari solo se veri.** Se il carosello è un listino, i prezzi li dà
+  l'utente. Se mancano, `{{prezzo}}`, mai una cifra inventata.
+- **Testo alternativo almeno sulla copertina.** Lo leggono gli screen reader e
+  lo legge Instagram.
 
-## Building the files
+## Costruire i file
 
-Instagram wants 1080x1350 (4:5), JPEG or PNG, up to 20 items. Build it as HTML
-and print each slide:
+Instagram vuole 1080x1350 (4:5), JPEG o PNG, fino a 20 elementi. Costruiscilo in
+HTML e stampa ogni slide:
 
 ```bash
-# one <section> per slide, 1080x1350, page-break-after: always
-# then Chrome headless --print-to-pdf, or any HTML-to-image you already use
+# una <section> per slide, 1080x1350, page-break-after: always
+# poi Chrome headless --print-to-pdf, o qualunque HTML-in-immagine già usi
 ```
 
-Write the HTML with `width:1080px; height:1350px`, a single accent colour, and
-type no smaller than 32px, because this is read on a phone at a third of its
-real size. If the project has a brand skill or a design system, use it and do
-not invent a palette.
+Scrivi l'HTML con `width:1080px; height:1350px`, un solo colore d'accento, e
+testo mai sotto i 32px, perché si legge su un telefono a un terzo della
+dimensione reale. Se il progetto ha una skill di brand o un design system,
+usalo e non inventare una palette. Controlla che gli accenti (à, è, ù) escano
+bene con il font scelto.
 
 ## Output
 
-The slide-by-slide copy first, as a numbered list the user can read in ten
-seconds and edit before anything is rendered. Then the **caption**, which for a
-carousel is Job B in `/ig-caption`: the caption is doing work here, because the
-cover has already used its six words.
+Prima il testo slide per slide, come elenco numerato che l'utente legge in
+dieci secondi e corregge prima che si generi qualunque cosa. Poi la **caption**,
+che per un carosello è il Lavoro B di `/ig-caption`: qui la caption lavora,
+perché la copertina ha già usato le sue sei parole.
 
-Run both through `/ig-human`. Build the files only after the user approves the
-copy.
+Passa tutti e due da `/ig-human`. Costruisci i file solo dopo che l'utente ha
+approvato il testo.
 
 ```
-CAROUSEL  ·  8 slides
+CAROSELLO  ·  8 slide
 
-1  COVER   THE $18,000 CLAUSE
-           One line I now put in every contract.
-2  STAKE   I approved the work. They asked for the money back nine days later.
-3          WHAT IT SAYS
-           Payment on delivery, not on approval.
+1  COPERTINA  LA SFUMATURA DURA 3 SETTIMANE
+              Come farla arrivare a quattro, a casa.
+2  POSTA      Dopo 21 giorni i capelli ai lati crescono di circa un centimetro.
+              È lì che la sfumatura sparisce.
+3             LO SHAMPOO
+              Due volte a settimana. Ogni giorno apre il taglio.
 ...
-7  RECAP   All four lines, in order.
-8  CTA     Comment CONTRACT and I will send the full clause.
+7  RIEPILOGO  I quattro passaggi, in ordine.
+8  RICHIESTA  Salvalo e riguardalo tra due settimane.
 
-Caption: Job B, hook in line 1, one ask, 3 tags.
+Caption: Lavoro B, hook nella riga 1, una richiesta, 3 hashtag.
 ```
 
-Nothing is uploaded. The user posts it.
+(Esempio di fantasia: i dati tecnici li conferma il barbiere, non li scrive
+il modello.)
+
+Non si carica niente. L'utente lo pubblica.

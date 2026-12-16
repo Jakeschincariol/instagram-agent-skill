@@ -1,88 +1,99 @@
 ---
 name: ig-repurpose
 description: >-
-  Turn one long asset - a YouTube video, podcast, livestream, newsletter, blog
-  post or client call - into a week of reels and carousels. Use when the user
-  says "repurpose this", "turn this into reels", "I have a video/podcast/
-  transcript", "cut this up", or pastes something long and wants it on
-  Instagram.
+  Trasforma un contenuto lungo (video YouTube, podcast, diretta, newsletter,
+  articolo, intervista al giornale locale, una lunga recensione, un vocale del
+  titolare) in una settimana di reel e caroselli in italiano. Usala quando
+  l'utente dice "riusa questo", "trasformalo in reel", "ho un video / un
+  podcast / una trascrizione", "tagliamolo in pezzi", "ricava dei post da
+  questo", o incolla qualcosa di lungo e lo vuole su Instagram.
 ---
 
 # ig-repurpose
 
-One good long asset contains four to six posts. Most people extract one and
-throw the rest away.
+Un buon contenuto lungo contiene da quattro a sei post. Quasi tutti ne tirano
+fuori uno e buttano il resto. Rispondi sempre in italiano.
 
-## Input
+## Cosa serve
 
-A transcript, an article, a newsletter, a script, a call summary, a livestream.
-If the user gives a URL and this session has a transcript tool, use it;
-otherwise ask them to paste. Read the whole thing before extracting anything.
+Una trascrizione, un articolo, una newsletter, uno script, il riassunto di una
+chiamata, una diretta. Per un'attività locale spesso è un'intervista al giornale
+o alla radio locale, un vocale lungo del titolare che racconta la sua storia,
+le recensioni di Google. Se l'utente dà un link e questa sessione ha uno
+strumento per le trascrizioni, usalo; altrimenti chiedigli di incollare. Leggi
+tutto prima di estrarre qualunque cosa.
 
-If the source is a video the user owns, ask for the file too. A Reel built on
-their own footage beats one built on their own words read again.
+Se la fonte è un video dell'utente, chiedi anche il file. Un Reel costruito sul
+suo girato vero batte uno costruito sulle sue parole rilette.
 
-## Extract, do not summarise
+## Estrai, non riassumere
 
-A summary of a video is not a Reel. Nobody wants the summary. Go through the
-asset and pull out the things that stand alone:
+Il riassunto di un video non è un Reel. Nessuno vuole il riassunto. Passa il
+contenuto e tira fuori le cose che stanno in piedi da sole:
 
-| pull | what it is |
+| cosa prendere | cos'è |
 | --- | --- |
-| **Claims** | every sentence that would start an argument |
-| **Numbers** | every figure, cost, duration, percentage |
-| **Stories** | every moment with a person, a scene and a cost |
-| **Mechanisms** | every "the way this actually works is..." |
-| **Mistakes** | every admission of something that went wrong |
-| **Lines** | every sentence already quotable as-is |
+| **Affermazioni** | ogni frase che farebbe partire una discussione |
+| **Numeri** | ogni cifra, costo, durata, percentuale, anno |
+| **Storie** | ogni momento con una persona, una scena e un costo |
+| **Meccanismi** | ogni "in realtà funziona così..." |
+| **Errori** | ogni ammissione di qualcosa andato storto |
+| **Frasi** | ogni frase già citabile così com'è |
 
-List what you found, with counts, before writing anything. If the asset yields
-fewer than four items, it is thin, and four posts squeezed out of it will be
-thin too. Say that.
+Elenca cosa hai trovato, con i conteggi, prima di scrivere. Se il contenuto dà
+meno di quattro elementi, è sottile, e quattro post spremuti da lì saranno
+sottili anche loro. Dillo.
 
-## Then pick the format per extract
+Usa solo quello che c'è nella fonte. Un numero che non c'è non si aggiunge per
+rendere il post più forte: si scrive `{{tuo numero}}` e si chiede.
 
-Not everything is a Reel.
+## Poi scegli il formato per ogni pezzo
 
-- **Claim, mistake, story** to a Reel. They need a voice and a face.
-- **Mechanism, numbered list** to a carousel. They need to be re-read.
-- **A quotable line** to a story frame, not a post.
+Non tutto è un Reel.
 
-## Then build the week
+- **Affermazione, errore, storia** → Reel. Hanno bisogno di una voce e di una faccia.
+- **Meccanismo, elenco numerato** → carosello. Vanno riletti.
+- **Una frase citabile** → una schermata di storia, non un post.
 
-Each extract becomes one post and each post stands completely on its own. The
-viewer has not seen the source and never will. Never write "as I said in my
-latest video". The post is the thing.
+## Poi costruisci la settimana
 
-Assign a hook formula from `ig-reel/hooks.json` to each and vary them. Five
-posts from one source with the same hook shape reads as a content mill, because
-it is one.
+Ogni pezzo diventa un post e ogni post sta in piedi da solo. Chi guarda non ha
+visto la fonte e non la vedrà mai. Mai scrivere "come dicevo nel mio ultimo
+video". Il post è la cosa.
 
-If the source is the user's own video, **use the actual footage**. The clip
-where they said the thing, with the real reaction in it, beats a re-record
-every time. Cut on the sentence, not on the breath.
+Assegna a ciascuno un formato di hook da `ig-reel/hooks.json` e variali. Cinque
+post dalla stessa fonte con lo stesso hook sembrano una catena di montaggio,
+perché lo sono.
 
-Order across the week so the strongest claim goes first, the story lands
-midweek, and the mechanism goes last, when the people who liked the earlier
-ones are watching for it.
+Se la fonte è un video dell'utente, **usa il girato vero**. Lo spezzone in cui
+ha detto la cosa, con la reazione vera, batte sempre una nuova registrazione.
+Taglia sulla frase, non sul respiro.
+
+Ordina la settimana così: l'affermazione più forte per prima, la storia a metà
+settimana, il meccanismo per ultimo, quando chi ha apprezzato i primi lo sta
+aspettando.
 
 ## Output
 
 ```
-SOURCE: "Why we killed discovery calls" (42 min podcast, 8,900 words)
+FONTE: intervista a Radio {{nome radio}} sul negozio (18 min, 2.600 parole)
 
-FOUND  5 claims, 9 numbers, 3 stories, 4 mechanisms, 2 mistakes, 7 quotable lines
+TROVATI  4 affermazioni, 7 numeri, 3 storie, 2 meccanismi, 1 errore, 5 frasi citabili
 
-WEEK
-TUE  REEL      #2  Negative Command  Stop running discovery calls
-                                     use the 14:20 clip, he laughs at the end
-WED  CAROUSEL  Job B caption         The 4-question form that replaced the call
-FRI  REEL      #21 Mid-Sentence      "...and he asked for a refund nine days later"
-SUN  REEL      #5  Time Collapse     Six hours a week back, one deleted link
+SETTIMANA
+MAR  REEL       #2  Comando negativo     Smetti di chiedere "una spuntatina"
+                                         usa lo spezzone al 6:10, ride alla fine
+MER  CAROSELLO  caption Lavoro B         Le 4 domande che faccio prima di ogni taglio
+VEN  REEL       #21 Inizio a metà frase  "...e lì mio padre mi ha dato le forbici"
+DOM  REEL       #8  Da dentro            Trent'anni nello stesso negozio, cosa non è cambiato
 
-Say "write Tuesday" and I will draft it.
+Di' "scrivi martedì" e lo preparo.
 ```
 
-Then draft on request, one at a time, each through `/ig-reel` and `/ig-human`.
-Do not dump four finished scripts at once. They will all sound the same and the
-user will shoot none of them.
+(Esempio di fantasia: i pezzi veri vengono dalla fonte dell'utente.)
+
+Poi scrivi su richiesta, uno alla volta, ognuno passando da `/ig-reel` e
+`/ig-human`. Non consegnare quattro script finiti insieme. Suonerebbero tutti
+uguali e l'utente non ne girerebbe nessuno.
+
+Non si pubblica niente. L'utente gira e pubblica.

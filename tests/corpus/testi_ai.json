@@ -1,0 +1,65 @@
+{
+  "nota": "Testi di prova per ig-human. 'ai' è scritto apposta nello stile tipico di un testo generato (frasi fatte, strutture, tipografia da macchina); 'umano' è la stessa cosa riscritta a mano come la direbbe il titolare. Attività, nomi, prezzi e orari sono di fantasia: servono solo a misurare gli script, non sono dati di clienti reali.",
+  "testi": [
+    {
+      "id": "barbiere-1",
+      "attivita": "barbiere",
+      "ai": "In un mondo sempre più frenetico, prendersi cura della propria barba è fondamentale. Il nostro salone offre un servizio a 360 gradi — non solo taglio, ma anche trattamenti viso. Il risultato? Clienti soddisfatti e un look impeccabile. La nostra passione e dedizione fanno la differenza. Seguimi per altri contenuti! Tagga un amico che ha bisogno di un taglio.",
+      "umano": "La barba la faccio con il panno caldo e il rasoio a mano libera, come mi ha insegnato mio zio. Ci vogliono 25 minuti. Sabato mattina ho ancora due posti, alle 9:30 e alle 11. Scrivimi in DM e te ne tengo uno."
+    },
+    {
+      "id": "barbiere-2",
+      "attivita": "barbiere",
+      "ai": "Il taglio perfetto non è solo una questione di stile, è un vero e proprio rituale. Grazie alla nostra esperienza e alle tecniche all’avanguardia, garantiamo un risultato straordinario. Precisione, cura e professionalità. Prenota ora il tuo appuntamento e non lasciarti sfuggire questa occasione!",
+      "umano": "Lunedì è entrato Marco con una foto presa da Pinterest. Gli ho detto subito che con il vortice che ha dietro quel taglio non sarebbe mai venuto uguale. Abbiamo fatto una sfumatura bassa, tre dita sopra. Gli è piaciuto più della foto, dice lui. Il martedì apro alle 8:30."
+    },
+    {
+      "id": "ristorante-1",
+      "attivita": "ristorante",
+      "ai": "Nel panorama attuale della ristorazione, offrire un’esperienza unica è essenziale. Il nostro ristorante unisce tradizione e innovazione, creando piatti innovativi che valorizzano i prodotti del territorio. Ogni ingrediente gioca un ruolo chiave. Vieni a scoprire il mix perfetto tra gusto e qualità. Cosa aspetti?",
+      "umano": "Le sagne con i ceci le facciamo solo il giovedì, perché la pasta la tira mia madre e il giovedì è il giorno suo. Costano 12 euro. Ieri sera sono finite alle nove meno un quarto, quindi se le vuoi prenota: 0871 000000."
+    },
+    {
+      "id": "ristorante-2",
+      "attivita": "ristorante",
+      "ai": "Al giorno d’oggi, mangiare bene è fondamentale per il nostro benessere. Per questo motivo, il nostro chef seleziona con passione e professionalità solo ingredienti di altissima qualità. Non è solo una cena, è un viaggio nei sapori. In conclusione, ti aspettiamo per vivere un’esperienza indimenticabile. Fammi sapere nei commenti cosa ne pensi!",
+      "umano": "Il pesce ce lo porta Gino da Ortona, il martedì e il venerdì. Il mercoledì quindi niente crudo, inutile che lo chiedete: non lo serviamo il giorno dopo. Venerdì sera invece c'è la frittura mista a 16 euro, e di solito va via tutta."
+    },
+    {
+      "id": "parrucchiere-1",
+      "attivita": "parrucchiere",
+      "ai": "Ogni donna merita di sentirsi bella. Il nostro salone è il punto di riferimento per chi cerca uno stile unico nel suo genere. Grazie a prodotti innovativi e a un team qualificato, valorizziamo la tua bellezza naturale. Colore, taglio e piega. Salva questo post e prenota il tuo momento di relax! ✨",
+      "umano": "Il biondo freddo su una base scura non si fa in una seduta sola, te lo dico prima così non ci rimani male. Con Giulia ci sono volute tre sedute, una ogni tre settimane. Le foto sono della terza. Se vuoi capire quante ne servono a te, passa in salone per una prova ciocca, è gratis."
+    },
+    {
+      "id": "parrucchiere-2",
+      "attivita": "parrucchiere",
+      "ai": "In un'epoca in cui l'immagine conta sempre di più, affidarsi a professionisti è cruciale. Il nostro team si aggiorna costantemente per offrirti tecniche all'avanguardia. Inoltre, utilizziamo solo prodotti di qualità. Il segreto? La massima attenzione ai dettagli. Tagga un'amica che ha bisogno di una nuova piega!",
+      "umano": "Settimana scorsa Sara è andata a Bologna per il corso sul balayage. È tornata con tre cose nuove e una l'ha già provata su di me, quindi se mi vedete i capelli strani è colpa sua. Da gennaio lo facciamo anche qui, 70 euro con la piega."
+    },
+    {
+      "id": "pizzeria-1",
+      "attivita": "pizzeria",
+      "ai": "Non è un segreto che la pizza sia uno dei piatti più amati al mondo. Da noi, ogni pizza è un capolavoro: impasto leggero, ingredienti freschi e cottura perfetta. La nostra pizza non è solo cibo, è condivisione. Vieni a trovarci e lasciati conquistare! Seguici per altri contenuti 🍕🔥",
+      "umano": "L'impasto lo mettiamo a lievitare la mattina del giorno prima, 48 ore in frigo. Per questo se arrivi alle dieci e mezza di sera magari è finito, è già successo due sabati di fila. La margherita costa 6 euro, la capricciosa 8. Il lunedì siamo chiusi."
+    },
+    {
+      "id": "estetista-1",
+      "attivita": "centro estetico",
+      "ai": "Prendersi cura di sé non è un lusso, è una necessità. Nella frenesia della vita quotidiana, è importante sottolineare che dedicarsi del tempo fa la differenza. Il nostro centro estetico offre trattamenti personalizzati a 360°, pensati per esaltare la tua bellezza. Non perdere l'occasione: prenota oggi stesso!",
+      "umano": "La pulizia del viso dura un'ora e la faccio io, non la macchina. Il primo quarto d'ora ti guardo la pelle e ti chiedo cosa usi a casa, perché metà dei problemi parte da lì. Costa 45 euro. Ho posto giovedì pomeriggio dalle 15."
+    },
+    {
+      "id": "bar-1",
+      "attivita": "bar",
+      "ai": "Il caffè è molto più di una semplice bevanda: è un momento di pausa, un rito quotidiano, un’occasione di incontro. Nel nostro bar, ogni tazzina è preparata con cura e passione. In questo video vi mostro come nasce il nostro espresso perfetto. Metti like se anche tu non puoi vivere senza caffè!",
+      "umano": "Abbiamo cambiato miscela a ottobre. Prima era 80% arabica, adesso 100%, e i clienti delle 7 se ne sono accorti subito, qualcuno si è pure lamentato. Il prezzo è rimasto 1,20. Se passi la mattina dimmi tu se è meglio o peggio, sono curioso."
+    },
+    {
+      "id": "palestra-1",
+      "attivita": "palestra",
+      "ai": "Ciao ragazzi! Oggi vi parlo di un tema fondamentale: l’allenamento costante. Non solo migliora il fisico, ma anche la mente. La nostra palestra offre un ambiente motivante, attrezzature innovative e istruttori qualificati. Diciamocelo: è il momento di sbloccare il tuo potenziale. Il momento è adesso!",
+      "umano": "Da lunedì il corso delle 19 lo tiene Luca, perché Fabio si è rotto il polso giocando a calcetto (sta bene, tranquilli). Stesso programma, stessa sala. Se il martedì non riuscite, c'è anche quello delle 13:30, ma lì siamo in 6 al massimo."
+    }
+  ]
+}

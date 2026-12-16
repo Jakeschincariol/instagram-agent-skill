@@ -1,111 +1,148 @@
 #!/usr/bin/env python3
 """
-hookscore.py - score the first line of a Reel on the five things strong hooks
-have in common, and rank a batch of them against each other.
+hookscore.py - dà un punteggio alla prima frase di un Reel sulle cinque cose
+che gli hook forti hanno in comune, e mette in classifica un gruppo di hook.
 
-What this is:  five local heuristics, computed on your machine from the text
-alone. They measure properties that hooks which hold attention tend to share -
-a length you can say in under three seconds, a concrete marker, something at stake,
-the payload at the front rather than the back, and a viewer to aim it at.
+Cos'è:  cinque euristiche locali, calcolate sul tuo computer dal solo testo.
+Misurano proprietà che gli hook che tengono l'attenzione tendono ad avere:
+una durata che si dice in meno di tre-quattro secondi, un elemento concreto,
+qualcosa in gioco, il contenuto all'inizio invece che in fondo, e una persona
+a cui è rivolto.
 
-What this is NOT:  a view predictor. It was tested against 74 real short-form
-hooks, transcribed from the first three seconds of the top eight and bottom
-eight performers on five channels. Separating a real hook from a deliberately
-bad one it does well: AUC 0.83, and 9 of 10 written-to-be-bad hooks scored
-below the real median. Separating a good creator's hits from that same
-creator's misses it barely does at all: AUC 0.56, where 0.50 is a coin flip.
+Cosa NON è:  un predittore di visualizzazioni. La versione originale inglese
+è stata provata su 74 hook veri: distingue bene un hook vero da uno scritto
+apposta male (AUC 0.83) e quasi per niente le hit di un creator dai suoi flop
+(AUC 0.56, dove 0.50 è una moneta). Questa versione italiana è stata provata
+solo su un piccolo corpus scritto a mano (tests/corpus/hook.json): i suoi
+numeri sono nel README e in tests/test_hook.py, e valgono per quel corpus.
 
-So use it for what it measured well. It catches greetings, preambles, hooks
-with nothing concrete in them and hooks that take five seconds to say. It will
-not tell you which of two decent hooks will travel, and nothing that reads text
-can, because that is decided by your face, your edit, your audio and who
-Instagram shows it to. Trust the retention graph over this script.
+Usalo per quello che misura bene: becca saluti, preamboli, hook senza niente
+di concreto e hook che durano cinque secondi. Non ti dirà quale di due hook
+decenti girerà di più, e niente che legge il testo può farlo: lo decidono la
+tua faccia, il montaggio, l'audio e a chi lo mostra Instagram. Fidati del
+grafico di retention più che di questo script.
 
-Each check returns 0 to 100. Higher is better.
+Adattato all'italiano: la durata si stima a sillabe (vedi sillabe.py); i numeri
+contano anche in lettere ("trenta", "duemila") e con € / euro; "Ciao ragazzi",
+"Oggi vi parlo di" e "In questo video" fanno scartare l'hook subito.
 
-Usage
-  python3 hookscore.py hooks.txt              # one hook per line, ranked
-  python3 hookscore.py --hook "I lost $18,000 on one missing contract."
-  pbpaste | python3 hookscore.py -
-  python3 hookscore.py hooks.txt --json
+Ogni controllo va da 0 a 100. Più alto è meglio.
+
+Uso
+  python3 hookscore.py hook.txt                 # un hook per riga, in classifica
+  python3 hookscore.py --hook "Ho perso 600 euro a ottobre per gli appuntamenti saltati."
+  python3 hookscore.py - < hook.txt
+  python3 hookscore.py hook.txt --json
 """
 
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
 
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sillabe  # noqa: E402
+
+SPS = 6.0                  # sillabe al secondo, come beats.py
+L = "A-Za-zÀ-ÖØ-öø-ÿ"
+WORD_RE = re.compile(rf"[{L}0-9€$%]+(?:['’][{L}0-9]+)*['’]?")
 NUMBER_RE = re.compile(
-    r"\$\s?\d[\d,]*(?:\.\d+)?"                       # money, whole
-    r"|\b\d[\d,]*(?:\.\d+)?\s?"                      # a figure, with or
-    r"(?:%|k\b|x\b|hrs?\b|hours?\b|mins?\b|minutes?\b"  # without a unit
-    r"|days?\b|weeks?\b|months?\b|years?\b)?",
+    r"€\s?\d[\d.]*(?:,\d+)?"                          # prezzo con il simbolo davanti
+    r"|\b\d[\d.,:]*\s?"                                # una cifra, con o
+    r"(?:%|€|euro\b|k\b|mila\b|ore\b|ora\b|min\b|minuti\b|secondi\b"  # senza unità
+    r"|giorni\b|giorno\b|settimane\b|settimana\b|mesi\b|mese\b|anni\b|anno\b|volte\b)?",
     re.IGNORECASE)
-PROPER_RE = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+PROPER_RE = re.compile(r"(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b")
 HASHTAG_RE = re.compile(r"(?:^|\s)#\w+")
-EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
+EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27bf]")
 
-# Spoken hooks say their numbers out loud. "Zero dollars" and "twenty grand"
-# are as concrete as "$0" and "$20,000", and counting only digits missed them.
-# "one" and "first" are deliberately absent: they are filler far more often
-# than they are a quantity.
-SPOKEN_NUMBERS = {
-    "zero", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "eleven", "twelve", "fifteen", "twenty", "thirty", "forty", "fifty",
-    "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million",
-    "billion", "dozen", "half", "twice", "triple",
-}
+# Gli hook parlati dicono i numeri a voce: "trenta euro" e "duemila clienti"
+# sono concreti quanto "30 €" e "2.000". "uno", "sei" e "primo" restano fuori:
+# sono articolo, verbo e riempitivo molto più spesso che quantità.
+SPOKEN_NUMBER_RE = re.compile(
+    r"(?:zero|due|tre|quattro|cinque|sette|otto|nove|dieci|undici|dodici|tredici|"
+    r"quattordici|quindici|sedici|diciassette|diciotto|diciannove|"
+    r"(?:vent|trent|quarant|cinquant|sessant|settant|ottant|novant)"
+    r"(?:a|i|uno|otto|due|tre|quattro|cinque|sei|sette|nove)|"
+    r"\w*cento\w*|\w*mila|mille|milion[ei]|miliard[oi]|dozzina|decina|ventina|trentina|"
+    r"centinaia|migliaia|mezz[oa]|metà|doppio|triplo|"
+    r"(?:vent|trent|quarant|cinquant)['’]\w+)")
+CALENDAR_RE = re.compile(
+    r"\b(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|gennaio|febbraio|"
+    r"marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|"
+    r"natale|pasqua|ferragosto|capodanno)\b", re.IGNORECASE)
 MONEY_WORDS = {
-    "dollars", "dollar", "bucks", "grand", "percent", "cents",
-    "millionaire", "billionaire", "revenue", "profit", "salary", "rent",
+    "euro", "€", "soldi", "prezzo", "prezzi", "listino", "sconto", "gratis",
+    "incasso", "incassi", "affitto", "stipendio", "fattura", "conto", "mancia",
+    "guadagno", "guadagnato", "costo",
 }
 
-# Words that put something on the line. A hook with none of these is a
-# statement; a hook with one is a reason to keep watching.
+# Parole che mettono qualcosa in gioco. Un hook senza nessuna è
+# un'affermazione; con una è un motivo per continuare a guardare.
 STAKES = {
-    "stop", "never", "wrong", "mistake", "mistakes", "lost", "lose", "losing",
-    "cost", "costs", "broke", "broken", "failed", "failure", "fail", "nobody",
-    "no", "not", "don't", "dont", "doesn't", "didn't", "can't", "won't",
-    "quit", "quitting", "fired", "deleted", "delete", "killed", "kills", "kill",
-    "replaced", "replaces", "cut", "beat", "free", "paid", "charged", "hired",
-    "saved", "first",
-    "banned", "illegal", "worst", "hate", "hated", "wasted", "waste", "scam",
-    "lie", "lied", "lying", "truth", "secret", "hidden", "stole", "stolen",
-    "before", "until", "instead", "but", "except", "unless", "problem",
-    "risk", "danger", "warning", "regret", "wish", "should", "shouldn't",
-    "still", "already", "only", "without", "versus", "vs", "actually",
+    "smetti", "smettila", "smettere", "basta", "mai", "sbagliato", "sbagliata",
+    "sbagliati", "sbagliate", "sbagli", "sbagliando", "errore", "errori", "perso",
+    "persa", "persi", "perdere", "perdi", "perdo", "costa", "costano", "costato",
+    "costata", "costati", "rovinato", "rovinata", "rovina", "rovinare", "fallito",
+    "nessuno", "nessun", "nessuna", "non", "niente", "nulla", "licenziato",
+    "cancellato", "buttato", "buttati", "sprecato", "sprecati", "truffa", "bugia",
+    "falso", "verità", "segreto", "nascosto", "rubato", "prima", "primo", "finché",
+    "invece", "ma", "però", "tranne", "problema", "rischio", "pericolo",
+    "attenzione", "occhio", "dovresti", "ancora", "già", "solo", "soltanto",
+    "senza", "contro", "vs", "davvero", "gratis", "pagato", "pagare", "odio",
+    "odiavo", "odiano", "peggio", "peggiore", "vietato", "colpa", "chiuso",
+    "chiudere", "vuoto", "vuota", "saltato", "saltati", "disdetto", "scappano",
+    "rifiutato", "ultimo", "ultimi", "troppo", "mancava", "manca", "sempre",
 }
 
-# Openers that spend the first second saying nothing.
+# Aperture che spendono il primo secondo a non dire niente.
 WEAK_OPENERS = [
-    "so", "ok", "okay", "hey", "hi", "hello", "guys", "yo", "alright",
-    "welcome", "today", "basically", "honestly", "look", "listen", "um",
-    "just", "let", "lets", "let's", "i wanted", "i want", "one of",
-    "have you", "did you", "do you", "are you", "in this", "in today",
-    "the thing", "a lot", "there is", "there are", "this is", "it is",
-    "as a", "when it", "if you've", "you know",
+    "allora", "dunque", "ok", "okay", "ciao", "ehi", "hey", "salve", "buongiorno",
+    "buonasera", "raga", "ragazzi", "benvenuti", "bentornati", "oggi",
+    "praticamente", "sinceramente", "volevo", "voglio", "vorrei", "uno dei",
+    "una delle", "avete mai", "hai mai", "sapevi", "sapete", "lo sapevi",
+    "in questo", "nel video", "la cosa", "c'è", "ci sono", "questo è", "questa è",
+    "diciamo", "beh", "eh", "parliamo", "vediamo", "immagina", "immaginate",
+    "quando si", "se avete", "vi volevo", "ti volevo", "come sapete",
 ]
 
-# Imperatives that earn the front position.
+# Imperativi che si guadagnano la prima posizione.
 IMPERATIVES = {
-    "stop", "steal", "copy", "delete", "try", "watch", "read", "save",
-    "use", "build", "make", "write", "send", "take", "start", "quit",
-    "never", "always", "don't", "dont", "do", "put", "run", "check",
+    "smetti", "smettila", "ruba", "rubate", "copia", "copiati", "copiate",
+    "salvati", "salvatevi", "cancella", "prova", "provate", "guarda", "guardate",
+    "leggi", "salva", "usa", "fai", "fate", "scrivi", "manda", "prendi", "inizia",
+    "comincia", "metti", "controlla", "passa", "prenota", "segnati", "evita",
+    "evitate", "occhio", "ascolta", "ascoltate", "chiedi", "togli", "mai",
 }
 
+YOU_RE = re.compile(
+    r"\b(?:tu|te|ti|tuo|tua|tuoi|tue|voi|vi|ve|vostro|vostra|vostri|vostre|"
+    r"hai|sei|fai|vai|puoi|devi|vuoi|sai|stai|avete|siete|fate|potete|dovete|"
+    r"volete|sapete|state)\b|\b\w{3,}(?:arti|erti|irti|arvi|ervi|irvi)\b",
+    re.IGNORECASE)
+ME_RE = re.compile(
+    r"\b(?:io|me|mi|mio|mia|miei|mie|noi|ci|nostro|nostra|nostri|nostre|ho|"
+    r"abbiamo|faccio|facciamo|ero|eravamo|avevo|avevamo|\w{2,}iamo)\b|\b[lm]['’]ho\b",
+    re.IGNORECASE)
+
+# Da scartare subito: chi apre così ha perso il primo secondo.
+DISCARD = re.compile(
+    r"(?i)^\s*(?:ciao|salve|buongiorno|buonasera|ehi|hey|bentornat[io]|benvenut[io])\b"
+    r"|\bciao (?:ragazzi|a tutti|raga)\b"
+    r"|\boggi (?:vi|ti) (?:parlo|parlerò|voglio parlare|mostro|spiego|racconto|faccio vedere)\b"
+    r"|\b(?:in|nel) (?:questo|quest['’]|il) (?:video|reel|post)\b|\bnel video di oggi\b")
 DEALBREAKERS = [
-    (re.compile(r"(?i)^\s*(?:stop scrolling|don'?t scroll)"),
-     "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."),
-    (re.compile(r"(?i)\b(?:in (?:this|today'?s) (?:video|reel)|i'?m going to show you|i'?ll show you how)\b"),
-     "Video preamble. Delete it and open on the payoff."),
-    (re.compile(r"(?i)^\s*(?:hey |hi |what'?s up |welcome )"),
-     "Greeting. Nobody came to the feed to be greeted."),
+    (DISCARD,
+     "Saluto o preambolo (\"Ciao ragazzi\", \"Oggi vi parlo di\", \"In questo video\"). "
+     "Scartalo: parti dalla frase a cui arriveresti al sesto secondo."),
+    (re.compile(r"(?i)^\s*(?:non scorrere|non scrollare|fermati|aspetta[,!.]? non)"),
+     "Apre con \"non scorrere\". Chiedere attenzione dimostra che non te la sei guadagnata."),
     (HASHTAG_RE,
-     "Hashtag in the hook. Hashtags belong at the bottom of the caption, if anywhere."),
+     "Hashtag nell'hook. Gli hashtag vanno in fondo alla caption, se proprio."),
     (EMOJI_RE,
-     "Emoji in the hook. On-screen text at hook size has room for words or for an emoji, not both."),
+     "Emoji nell'hook. A schermo, a dimensione da hook, c'è spazio per le parole o per un'emoji, non per entrambe."),
 ]
 
 
@@ -114,100 +151,111 @@ def clamp(n):
 
 
 def words(text):
-    # "$18,000" is one word when it is spoken, so it is one word here too.
-    return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+    # "2.000" detto è una parola sola, quindi qui è una parola sola.
+    return WORD_RE.findall(re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", text))
+
+
+def _low(w):
+    return w.lower().replace("’", "'")
 
 
 def check_length(text):
-    """A hook has to land before the thumb moves. Roughly two seconds."""
-    w = words(text)
-    n = len(w)
-    secs = n / 2.75                      # ~165 words per minute, spoken
+    """Un hook deve arrivare prima che il pollice si muova: tre-quattro secondi al massimo."""
+    syl = sillabe.count(text)
+    secs = syl / SPS
     chars = len(text.strip())
-    if 5 <= n <= 12:
+    # Finestra buona: 11-26 sillabe, cioè ~1,8-4,4 secondi a 6 sillabe/s
+    # (la stessa finestra in secondi delle 5-12 parole dell'originale).
+    if 11 <= syl <= 26:
         score = 100.0
-    elif n < 5:
-        score = clamp(100 - (5 - n) * 20)
+    elif syl < 11:
+        score = clamp(100 - (11 - syl) * 9)
     else:
-        score = clamp(100 - (n - 12) * 11)
-    if chars > 60:                       # two lines of big on-screen text
+        score = clamp(100 - (syl - 26) * 5)
+    if chars > 60:                       # due righe di testo grande a schermo
         score -= 12
-    return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
+    return clamp(score), (f"{len(words(text))} parole, {syl} sillabe, {chars} caratteri, "
+                          f"~{secs:.1f}s detto (meglio 11-26 sillabe)")
+
+
+def _spoken(low):
+    return [w for w in low if SPOKEN_NUMBER_RE.fullmatch(w) or w in MONEY_WORDS]
 
 
 def check_specificity(text):
-    """One concrete thing beats three abstract ones."""
+    """Una cosa concreta batte tre astratte."""
     nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
     propers = set(PROPER_RE.findall(text))
-    low = [w.lower().strip("'’") for w in words(text)]
-    spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
-    hits = len(nums) + len(propers) + len(spoken)
+    low = [_low(w) for w in words(text)]
+    spoken = [w for w in _spoken(low) if not any(w in n.lower() for n in nums)]
+    # Giorni e mesi si scrivono minuscoli in italiano, ma sono concreti quanto un nome.
+    cal = [c.lower() for c in CALENDAR_RE.findall(text) if c not in propers]
+    hits = len(nums) + len(propers) + len(spoken) + len(cal)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
-    found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
-    return score, (f"{hits} concrete marker(s)" + (f": {found}" if found else
-                   " - no number, no name, nothing checkable"))
+    found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2] + cal[:1])
+    return score, (f"{hits} elementi concreti" + (f": {found}" if found else
+                   " - niente numero, niente nome, niente di verificabile"))
 
 
 def check_stakes(text):
-    """Tension, cost, negation. Something the viewer might lose."""
-    w = [x.lower().strip("'’") for x in words(text)]
-    hits = [x for x in w if x in STAKES]
-    markers = sorted(set(hits))
-    if re.search(r"\$\s?\d", text):
-        markers.append("a price")
+    """Tensione, costo, negazione. Qualcosa che chi guarda potrebbe perdere."""
+    w = [_low(x).strip("'") for x in words(text)]
+    markers = sorted({x for x in w if x in STAKES})
+    if re.search(r"€\s?\d|\d\s?(?:€|euro\b)", text, re.IGNORECASE):
+        markers.append("un prezzo")
     n = len(markers)
     score = {0: 20.0, 1: 70.0}.get(n, 100.0)
-    detail = f"{n} tension marker(s)" + (f": {', '.join(markers[:4])}" if markers else
-                                         " - nothing is at stake in this line")
+    detail = f"{n} elementi di tensione" + (f": {', '.join(markers[:4])}" if markers else
+                                            " - in questa frase non c'è niente in gioco")
     return clamp(score), detail
 
 
 def check_frontload(text):
-    """The interesting word cannot be in position nine."""
+    """La parola interessante non può stare in nona posizione."""
     w = words(text)
     if not w:
-        return 0.0, "empty"
-    low = [x.lower().strip("'’") for x in w]
+        return 0.0, "vuoto"
+    low = [_low(x) for x in w]
     opener = " ".join(low[:2])
     penalty = 0
     hit_opener = None
     for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
+        if opener == weak or opener.startswith(weak + " ") or low[0] == weak:
             penalty, hit_opener = 30, weak
             break
     payload = None
     for i, token in enumerate(low):
-        if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
+        if (token.strip("'") in STAKES or SPOKEN_NUMBER_RE.fullmatch(token) or token in MONEY_WORDS
                 or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
             payload = i
             break
     if payload is None:
         base = 30.0
-        where = "no payload word anywhere in the line"
+        where = "nessuna parola-chiave in tutta la frase"
     elif payload <= 3:
         base = 100.0
-        where = f"payload at word {payload + 1}"
+        where = f"parola-chiave alla posizione {payload + 1}"
     elif payload <= 6:
         base = 70.0
-        where = f"payload at word {payload + 1}, could move forward"
+        where = f"parola-chiave alla posizione {payload + 1}, si può anticipare"
     else:
         base = 40.0
-        where = f"payload at word {payload + 1}, too late"
-    detail = where + (f"; weak opener \"{hit_opener}\"" if hit_opener else "")
+        where = f"parola-chiave alla posizione {payload + 1}, troppo tardi"
+    detail = where + (f"; apertura debole \"{hit_opener}\"" if hit_opener else "")
     return clamp(base - penalty), detail
 
 
 def check_address(text):
-    """Aimed at one viewer, or floating in the air."""
-    low = text.lower()
-    w = [x.lower().strip("'’") for x in words(text)]
-    if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
-        return 100.0, "speaks to the viewer"
-    if w and w[0] in IMPERATIVES:
-        return 90.0, f"imperative opener (\"{w[0]}\")"
-    if re.search(r"\b(i|my|me|we|our)\b", low):
-        return 70.0, "first person, no viewer named"
-    return 35.0, "third person, nobody in the room"
+    """Rivolto a una persona, o sospeso per aria."""
+    w = [_low(x) for x in words(text)]
+    if YOU_RE.search(text):
+        return 100.0, "parla a chi guarda"
+    if w and (w[0] in IMPERATIVES or (w[0] == "non" and len(w) > 1
+                                       and re.search(r"(?:are|ere|ire)$", w[1]))):
+        return 90.0, f"apre con un imperativo (\"{' '.join(w[:2]) if w[0] == 'non' else w[0]}\")"
+    if ME_RE.search(text):
+        return 70.0, "prima persona, nessuno a cui è rivolto"
+    return 35.0, "terza persona, non c'è nessuno nella stanza"
 
 
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
@@ -223,12 +271,16 @@ def run(text):
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
     scores = [results[c][0] for c in CHECKS]
-    # The weakest property caps the hook, same logic as detect.py: one bad
-    # property is enough for the thumb to keep moving.
+    # La proprietà più debole fa da tetto, come in detect.py: ne basta una
+    # sbagliata perché il pollice continui a scorrere.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4 - len(flags) * 15
     overall = clamp(overall)
-    verdict = "STRONG" if overall >= 70 and min(scores) >= 55 and not flags else (
-        "OK" if overall >= 50 else "WEAK")
+    if DISCARD.search(text):
+        overall = min(overall, 25.0)
+        verdict = "SCARTA"
+    else:
+        verdict = "FORTE" if overall >= 70 and min(scores) >= 55 and not flags else (
+            "OK" if overall >= 50 else "DEBOLE")
     return results, overall, verdict, flags
 
 
@@ -238,7 +290,7 @@ def bar(score, width=24):
 
 
 def render_one(text, results, overall, verdict, flags, out=sys.stdout):
-    print("\nHOOK SCORE", file=out)
+    print("\nPUNTEGGIO HOOK", file=out)
     print("=" * 62, file=out)
     print(f"  \"{text.strip()}\"\n", file=out)
     for name in CHECKS:
@@ -246,32 +298,35 @@ def render_one(text, results, overall, verdict, flags, out=sys.stdout):
         print(f"  {name:<13} {bar(score)} {score:5.1f}", file=out)
         print(f"  {'':<13} {detail}", file=out)
     print("-" * 62, file=out)
-    print(f"  {'HOOK SCORE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
+    print(f"  {'PUNTEGGIO':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
     for f in flags:
-        print(f"\n  DEALBREAKER  {f}", file=out)
-    if verdict != "STRONG":
+        print(f"\n  BLOCCANTE  {f}", file=out)
+    if verdict != "FORTE":
         weakest = min(CHECKS, key=lambda c: results[c][0])
-        print(f"\n  Weakest property: {weakest}. Fix that one and re-run.", file=out)
+        print(f"\n  Proprietà più debole: {weakest}. Sistema quella e riprova.", file=out)
     print("", file=out)
 
 
 def render_table(rows, out=sys.stdout):
-    print("\nHOOK RANKING\n" + "=" * 78, file=out)
+    print("\nCLASSIFICA HOOK\n" + "=" * 78, file=out)
     for i, r in enumerate(rows, 1):
         mark = "->" if i == 1 else "  "
         hook = r["hook"] if len(r["hook"]) <= 62 else r["hook"][:59] + "..."
         print(f"{mark} {r['score']:5.1f} {r['verdict']:<7} {hook}", file=out)
-        print(f"        weakest: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
+        print(f"        più debole: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
-            print(f"        dealbreaker: {f}", file=out)
-    print("\nShoot the top one. If the top one is under 50, none of these are the hook.\n",
+            print(f"        bloccante: {f}", file=out)
+    print("\nGira il primo. Se il primo è sotto 50, nessuno di questi è l'hook.\n",
           file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score a Reel hook on five properties.")
-    ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
-    ap.add_argument("--hook", help="score a single hook given on the command line")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdin.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Punteggio di un hook su cinque proprietà.")
+    ap.add_argument("input", nargs="?", default="-", help="file con un hook per riga, oppure -")
+    ap.add_argument("--hook", help="valuta un solo hook passato da riga di comando")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -281,7 +336,7 @@ def main():
         raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
         lines = [l.strip() for l in raw.splitlines() if l.strip()]
     if not lines:
-        print("nothing to score", file=sys.stderr)
+        print("niente da valutare", file=sys.stderr)
         sys.exit(2)
 
     payload = []

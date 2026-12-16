@@ -1,67 +1,81 @@
 # voice.md
 
-Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
-pack reads it. Ten minutes here is the difference between scripts you shoot and
-scripts you rewrite.
+Copia questo file in `~/.claude/instagram/voice.md` e compilalo. Lo leggono
+tutte le skill del pacchetto. Dieci minuti qui sono la differenza tra script che
+giri e script che riscrivi.
 
-If you would rather not fill it in by hand, send Claude three of your own reels
-or captions and say "write my voice.md from these". That works better than
-guessing at the answers.
+Se non vuoi compilarlo a mano, manda a Claude tre tuoi reel o tre tue caption e
+di' "scrivi il mio voice.md da questi". Funziona meglio che indovinare le
+risposte.
 
-This file matters more on Instagram than anywhere else, because you have to say
-the words out loud. A line you would never say is not a draft, it is a retake.
+Su Instagram questo file conta più che altrove, perché le parole vanno dette ad
+alta voce. Una frase che non diresti mai non è una bozza, è una ripresa da
+rifare.
+
+C'è un esempio compilato per un barbiere in `templates/voice-esempio-barbiere.md`.
 
 ---
 
-## Who I am
+## Chi sono
 
-- **Name:**
-- **Handle:**
-- **What I do, in one sentence:**
-- **Who I am talking to:** (be specific: "photographers charging under $2,000",
-  not "creatives")
-- **What I sell:**
+- **Nome (e nome dell'attività):**
+- **Nome utente Instagram:**
+- **Cosa faccio, in una frase:**
+- **Dove:** (città, quartiere, via: per un'attività locale è metà del messaggio)
+- **A chi parlo:** (preciso: "uomini tra 25 e 45 anni di Chieti Scalo che
+  lavorano in ufficio", non "tutti")
+- **Cosa vendo:** (servizi, prezzi indicativi se si possono dire)
+- **Come si prenota:** (telefono, WhatsApp, app, solo di persona)
 
-## What I sound like
+## Come parlo
 
-- **Three of my own reels or captions that sound most like me:** (paste them)
-- **On camera I am:** (fast and loud / dry / calm / funny / deadpan)
-- **Words I actually use:**
-- **Words I would never say out loud:**
-- **Do I swear:** (yes / mild / no)
-- **Emoji in captions:** (never / one, rarely / freely)
-- **Face on camera:** (always / sometimes / faceless)
-- **Voiceover or to-camera:**
-- **Pace:** (words per minute, if you have timed yourself reading a script.
-  `beats.py --wpm` uses this. Most people are between 150 and 200.)
+- **Tre miei reel o caption che suonano più come me:** (incollali)
+- **Davanti alla telecamera sono:** (veloce e rumoroso / asciutto / calmo /
+  simpatico / impassibile)
+- **Tu, voi o lei con i clienti:**
+- **Parole che uso davvero:** (anche intercalari e dialetto: "uè", "jamme",
+  "tipo", "dai")
+- **Parole che non direi mai ad alta voce:**
+- **Dico parolacce:** (sì / leggere / no)
+- **Emoji nelle caption:** (mai / una, ogni tanto / liberamente)
+- **Faccia in camera:** (sempre / a volte / mai, solo mani e lavoro)
+- **Voce fuori campo o in camera:**
+- **Velocità:** (sillabe al secondo, se ti sei cronometrato mentre leggi uno
+  script: `beats.py script.txt --calibra SECONDI` te la calcola, poi si usa con
+  `--sps`. Il default è 6.)
 
-## My positions
+## Le mie posizioni
 
-Three to five things I believe that some of my audience does not. These are
-where the good reels come from.
+Da tre a cinque cose che penso e che una parte del mio pubblico non pensa. È da
+lì che vengono i reel buoni.
 
 1.
 2.
 3.
 
-## Off limits
+## Cose da non toccare
 
-- **Topics I do not post about:**
-- **Clients, numbers or names I cannot say publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
+- **Argomenti di cui non parlo:**
+- **Clienti, numeri o nomi che non posso dire in pubblico:**
+- **Affermazioni che non posso fare:** (settore regolamentato, prodotti con
+  claim vietati, accordi con fornitori)
+- **Clienti che si possono mostrare:** (solo chi ha dato il permesso; dove lo
+  tengo segnato)
 
-## Proof I can use
+## Prove che posso usare
 
-Real numbers, outcomes and stories I am happy to put my name on. The skills will
-never invent one, so if this section is empty, every draft comes back with
-`{{your number}}` in it.
+Numeri veri, risultati e storie su cui sono contento di mettere il mio nome. Le
+skill non ne inventeranno mai uno, quindi se questa sezione è vuota ogni bozza
+torna con `{{tuo numero}}` dentro.
 
 -
 -
 -
 
-## The ask
+## La richiesta
 
-- **My keyword CTA, if I use one:** (one word, sayable, no spaces)
-- **What the keyword sends them:**
-- **Where my link goes:**
+- **La mia parola chiave, se ne uso una:** (una parola, facile da dire e da
+  scrivere, senza spazi né accenti)
+- **Cosa ricevono con la parola chiave:**
+- **Dove porta il mio link:**
+- **Calendario del negozio:** (giorni di chiusura, ferie, periodi pieni)

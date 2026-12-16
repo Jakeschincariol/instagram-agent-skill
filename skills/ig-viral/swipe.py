@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
 """
-swipe.py - rank reels you collected by how far they beat their own account,
-name the hook formula each one used, and write the swipe file.
+swipe.py - ordina i reel che hai raccolto in base a quanto hanno battuto il
+proprio account, dà un nome al formato di hook usato e scrive lo swipe file.
 
-The point of this script is one correction: raw views are not evidence. A
-2,000,000-follower account doing 400,000 views had a quiet day. A 4,000-
-follower account doing 400,000 views found something. This ranks on the
-multiple over the account's own baseline, which is the only version of
-"went viral" that tells you anything you can copy.
+Lo scopo dello script è una correzione sola: le visualizzazioni da sole non
+sono una prova. Un account da 2.000.000 di follower che fa 400.000
+visualizzazioni ha avuto una giornata tranquilla. Uno da 4.000 follower che fa
+400.000 visualizzazioni ha trovato qualcosa. Qui si ordina sul multiplo rispetto
+al riferimento dell'account stesso, che è l'unica versione di "è diventato
+virale" da cui si impara qualcosa da copiare.
 
-Input is a tab-separated file you fill in while you browse, one reel per row,
-with a header line naming the columns:
+L'input è un file separato da tabulazioni che riempi mentre guardi, un reel per
+riga, con una riga di intestazione che nomina le colonne (in inglese o in
+italiano: views/visualizzazioni, median/mediana, followers/follower):
 
-    account   followers   median   views    hook
-    @someone  48000       11000    412000   nobody tells you your first 30 flop
+    account      followers   median   views    hook
+    @unbarbiere  4800        1100     41200    nessuno te lo dice ma la sfumatura dura tre settimane
 
-`median` is that account's typical recent views and is the better baseline.
-If you only have `followers`, leave median out and the script says so.
-`hook` is the first line of the reel, spoken or on screen, in their words.
+`median` è il numero tipico di visualizzazioni recenti di quell'account ed è il
+riferimento migliore. Se hai solo `followers`, togli median e lo script lo dice.
+`hook` è la prima frase del reel, detta o a schermo, con le loro parole.
 
-Usage
-  python3 swipe.py captured.tsv
-  python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
-  python3 swipe.py captured.tsv --json
+I formati sono quelli di ig-reel/hooks.json, con regex costruite sull'italiano
+parlato: gli hook in inglese di solito restano "non classificato".
+
+Uso
+  python3 swipe.py raccolti.tsv
+  python3 swipe.py raccolti.tsv --out ~/.claude/instagram/swipe.md
+  python3 swipe.py raccolti.tsv --json
 """
 
 import argparse
@@ -34,13 +39,21 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS = os.path.join(HERE, "..", "ig-reel", "hooks.json")
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9€$%'’-]+")
 
-try:                                              # optional: score the hooks too
+try:                                              # facoltativo: valuta anche gli hook
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
     from hookscore import run as score_hook       # noqa: E402
-except Exception:                                 # ig-viral copied on its own
+    from sillabe import count as count_syllables  # noqa: E402
+except Exception:                                 # ig-viral copiata da sola
     score_hook = None
+    count_syllables = None
+
+# Le colonne si possono chiamare anche in italiano.
+COLUMN_ALIASES = {"visualizzazioni": "views", "views": "views", "mediana": "median",
+                  "median": "median", "follower": "followers", "followers": "followers",
+                  "account": "account", "hook": "hook", "durata": "length",
+                  "length": "length", "cta": "cta", "a schermo": "on-screen"}
 
 
 def load_formulas(path):
@@ -56,11 +69,11 @@ def load_formulas(path):
 
 def classify(hook, formulas):
     if not formulas:
-        return None, "unclassified"
+        return None, "non classificato"
     for fid, name, pattern in formulas:
         if pattern.search(hook):
             return fid, name
-    return None, "unclassified"
+    return None, "non classificato"
 
 
 def read_rows(path):
@@ -68,7 +81,7 @@ def read_rows(path):
     lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
         return []
-    head = [c.strip().lower() for c in lines[0].split("\t")]
+    head = [COLUMN_ALIASES.get(c.strip().lower(), c.strip().lower()) for c in lines[0].split("\t")]
     if "views" in head and "hook" in head:
         cols, body = head, lines[1:]
     else:
@@ -99,6 +112,7 @@ def analyse(rows, formulas):
         r["outlier"] = round(r["views"] / base, 2) if base else None
         r["formula_id"], r["formula"] = classify(r["hook"], formulas)
         r["words"] = len(WORD_RE.findall(r["hook"]))
+        r["syllables"] = count_syllables(r["hook"]) if count_syllables else None
         if score_hook:
             _, overall, verdict, _ = score_hook(r["hook"])
             r["hook_score"], r["hook_verdict"] = round(overall, 1), verdict
@@ -116,7 +130,7 @@ def analyse(rows, formulas):
     for r in top:
         counts[r["formula"]] = counts.get(r["formula"], 0) + 1
     return {
-        "baseline": "account median" if used_median else "follower count",
+        "baseline": "mediana dell'account" if used_median else "numero di follower",
         "n": len(ranked),
         "accounts": len({r.get("account", "") for r in ranked}),
         "reels": ranked,
@@ -125,13 +139,15 @@ def analyse(rows, formulas):
         "bottom_hook_score": med(bottom, "hook_score"),
         "top_words": med(top, "words"),
         "bottom_words": med(bottom, "words"),
-        "unclassified": sum(1 for r in ranked if r["formula"] == "unclassified"),
+        "top_syllables": med(top, "syllables"),
+        "bottom_syllables": med(bottom, "syllables"),
+        "unclassified": sum(1 for r in ranked if r["formula"] == "non classificato"),
     }
 
 
 def render(a, out=sys.stdout):
-    head = (f"SWIPE FILE  ·  {a['n']} reels  ·  {a['accounts']} accounts  ·  "
-            f"baseline: {a['baseline']}")
+    head = (f"SWIPE FILE  ·  {a['n']} reel  ·  {a['accounts']} account  ·  "
+            f"riferimento: {a['baseline']}")
     print("\n" + head, file=out)
     print("=" * max(len(head), 78), file=out)
     for r in a["reels"]:
@@ -139,57 +155,64 @@ def render(a, out=sys.stdout):
         score = f"{r['hook_score']:.0f}" if r["hook_score"] is not None else " -"
         fid = f"#{r['formula_id']:<2}" if r["formula_id"] else "-  "
         print(f"  {mult:>7}  hook {score:>3}  {fid} {r['formula'][:22]:<22} "
-              f"{r.get('account', '')[:16]:<16} {r['views']:>9,}", file=out)
+              f"{r.get('account', '')[:16]:<16} {format(r['views'], ',').replace(',', '.'):>9}", file=out)
         print(f"           \"{r['hook'][:96]}\"", file=out)
     print("-" * max(len(head), 78), file=out)
-    print("WHAT IS WORKING IN THIS BATCH", file=out)
+    print("COSA FUNZIONA IN QUESTO GRUPPO", file=out)
     if a["top_formulas"]:
-        print("  top third by outlier:  "
+        print("  terzo più alto per outlier:  "
               + ", ".join(f"{n} x{c}" for n, c in a["top_formulas"][:4]), file=out)
     if a["top_hook_score"] is not None:
-        print(f"  median hook score:     top {a['top_hook_score']:.0f}  "
-              f"vs bottom {a['bottom_hook_score']:.0f}", file=out)
-    print(f"  median hook length:    top {a['top_words']} words  "
-          f"vs bottom {a['bottom_words']} words", file=out)
-    print(f"  unclassified:          {a['unclassified']} of {a['n']}. Read those by hand, "
-          "they are where a formula you do not have yet is hiding.", file=out)
-    print("\n  A hand-collected batch is evidence, not proof. Twelve reels shows you "
-          "nothing;\n  forty across six accounts shows you something. Collect more before "
-          "you believe it.\n", file=out)
+        print(f"  punteggio hook mediano:      alto {a['top_hook_score']:.0f}  "
+              f"contro basso {a['bottom_hook_score']:.0f}", file=out)
+    if a.get("top_syllables") is not None:
+        print(f"  durata hook mediana:         alto {a['top_syllables']} sillabe  "
+              f"contro basso {a['bottom_syllables']} sillabe", file=out)
+    else:
+        print(f"  durata hook mediana:         alto {a['top_words']} parole  "
+              f"contro basso {a['bottom_words']} parole", file=out)
+    print(f"  non classificati:            {a['unclassified']} su {a['n']}. Leggili a mano: "
+          "è lì che si nasconde un formato che ancora non hai.", file=out)
+    print("\n  Un gruppo raccolto a mano è un indizio, non una prova. Dodici reel non dicono "
+          "niente;\n  quaranta su sei account dicono qualcosa. Raccogline altri prima di "
+          "crederci.\n", file=out)
 
 
 def to_markdown(a):
     lines = ["# Swipe file", "",
-             f"{a['n']} reels across {a['accounts']} accounts. "
-             f"Ranked by multiple over {a['baseline']}.", ""]
+             f"{a['n']} reel da {a['accounts']} account. "
+             f"Ordinati per multiplo sulla {a['baseline']}.", ""]
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "?"
         lines += [f"## {mult}  {r['formula']}  ({r.get('account', '')})",
-                  f"- views: {r['views']:,}  baseline: {r['baseline']:,}",
-                  f"- hook score: {r['hook_score']}  words: {r['words']}",
+                  f"- visualizzazioni: {r['views']:,}  riferimento: {r['baseline']:,}".replace(",", "."),
+                  f"- punteggio hook: {r['hook_score']}  parole: {r['words']}  sillabe: {r['syllables']}",
                   f"- hook: \"{r['hook']}\"", ""]
     return "\n".join(lines) + "\n"
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Rank collected reels by outlier multiple.")
-    ap.add_argument("input", nargs="?", default="-", help="TSV file, or - for stdin")
-    ap.add_argument("--hooks", default=HOOKS, help="path to ig-reel/hooks.json")
-    ap.add_argument("--out", help="also write the swipe file as markdown here")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdin.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Ordina i reel raccolti per multiplo di outlier.")
+    ap.add_argument("input", nargs="?", default="-", help="file TSV, oppure - per stdin")
+    ap.add_argument("--hooks", default=HOOKS, help="percorso di ig-reel/hooks.json")
+    ap.add_argument("--out", help="scrive anche lo swipe file in markdown qui")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     rows = read_rows(args.input)
     if not rows:
-        print("no usable rows. Need a tab-separated file with at least views and hook.",
+        print("nessuna riga utilizzabile. Serve un file separato da tabulazioni con almeno visualizzazioni (views) e hook.",
               file=sys.stderr)
         sys.exit(2)
     formulas = load_formulas(args.hooks)
     a = analyse(rows, formulas)
     if not formulas:
-        print("note: hooks.json not found, formulas not named. Pass --hooks.", file=sys.stderr)
+        print("nota: hooks.json non trovato, formati senza nome. Passa --hooks.", file=sys.stderr)
     if score_hook is None:
-        print("note: hookscore.py not importable, hook scores skipped.", file=sys.stderr)
+        print("nota: hookscore.py non importabile, punteggi degli hook saltati.", file=sys.stderr)
 
     if args.json:
         print(json.dumps(a, indent=2, ensure_ascii=False))
@@ -199,7 +222,7 @@ def main():
         path = os.path.expanduser(args.out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(to_markdown(a))
-        print(f"wrote {path}", file=sys.stderr)
+        print(f"scritto {path}", file=sys.stderr)
 
 
 if __name__ == "__main__":

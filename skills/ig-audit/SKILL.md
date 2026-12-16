@@ -1,104 +1,123 @@
 ---
 name: ig-audit
 description: >-
-  Post-mortem on what the user has already posted - which reels actually
-  worked, why, and what to stop making. Use when the user pastes their
-  Instagram insights or past posts and asks "what's working", "why did this
-  flop", "read my analytics", "audit my content", or wants to know what to do
-  more of.
+  Analisi a posteriori di quello che l'utente ha già pubblicato: quali reel
+  hanno funzionato davvero, perché, e cosa smettere di fare. Usala quando
+  l'utente incolla gli insights di Instagram o i post passati e chiede "cosa
+  sta funzionando", "perché questo è andato male", "leggimi le statistiche",
+  "analizza i miei post", "fammi un'analisi del profilo", o vuole sapere cosa
+  fare di più.
 ---
 
 # ig-audit
 
-The only honest source of what works for an account is that account. Every
-rule in every Instagram guide, including the ones in this pack, is a prior.
-The user's own last 30 posts are the evidence.
+L'unica fonte onesta di cosa funziona per un account è quell'account. Ogni
+regola di ogni guida a Instagram, comprese quelle di questo pacchetto, è
+un'ipotesi di partenza. Gli ultimi 30 post dell'utente sono la prova.
+Rispondi sempre in italiano.
 
-## Input
+## Cosa serve
 
-Ask for whichever the user has:
+Chiedi quello che l'utente ha:
 
-- Insights per post: views, reach, interactions, watch time, saves, shares,
-  follows, and the non-follower share of reach. Screenshots are fine.
-- Or the retention graph for their best and worst recent reels. This one
-  screenshot is worth more than the rest combined.
-- Or just the posts and their view counts, which is enough for a first pass.
+- Gli insights per post: visualizzazioni, copertura, interazioni, tempo di
+  visione, salvataggi, condivisioni, nuovi follower, e la quota di copertura da
+  chi non lo segue. Vanno bene gli screenshot.
+- Oppure il grafico di retention dei reel migliori e peggiori. Quello screenshot
+  da solo vale più di tutto il resto.
+- Oppure solo i post con le visualizzazioni, che bastano per un primo giro.
+- Per un'attività locale, se li tiene: le prenotazioni o le chiamate arrivate
+  "da Instagram" in quel periodo. Non inventarle se non ci sono.
 
-Also read `~/.claude/instagram/log.md` if it exists, since it records which
-hook formula each post used.
+Leggi anche `~/.claude/instagram/log.md` se esiste: registra quale formato di
+hook ha usato ogni post.
 
-## What to actually measure
+## Cosa misurare davvero
 
-Raw views is the least useful number on the page, because it is mostly a
-function of how many people already follow the account. Compute these instead
-and show the working:
+Le visualizzazioni sono il numero meno utile della pagina, perché dipendono
+soprattutto da quante persone seguono già l'account. Calcola invece questi, e
+mostra i conti:
 
-| metric | how | what it tells you |
+| metrica | come | cosa ti dice |
 | --- | --- | --- |
-| **Outlier multiple** | views / the account's own median views | whether this was a real hit or a normal day |
-| **Non-follower reach** | % of reach from people who do not follow | whether it travelled at all |
-| **Hold at 3s** | viewers still there at 3s / viewers who started | whether the hook worked. This is the hook's grade. |
-| **Average watch time** | straight from insights | whether the middle worked |
-| **Sends per reach** | shares / reach | the strongest single signal you can earn. A send is a person putting their name on it. |
-| **Follows per reach** | follows / reach | whether the profile converted the attention |
+| **Multiplo di outlier** | visualizzazioni / mediana delle visualizzazioni dell'account | se era un successo vero o una giornata normale |
+| **Copertura non follower** | % di copertura da chi non segue | se è uscito dalla cerchia |
+| **Tenuta a 3s** | chi c'è ancora a 3s / chi ha iniziato | se l'hook ha funzionato. È il voto dell'hook. |
+| **Tempo medio di visione** | direttamente dagli insights | se la parte centrale ha funzionato |
+| **Condivisioni per copertura** | condivisioni / copertura | il segnale più forte che puoi guadagnarti. Chi condivide ci mette la faccia. |
+| **Follower per copertura** | nuovi follower / copertura | se il profilo ha convertito l'attenzione |
 
-Rank by outlier multiple and sends per reach, not views. A reel with 4,000
-views and 90 sends beat the one with 60,000 views and 11.
+Ordina per multiplo di outlier e condivisioni per copertura, non per
+visualizzazioni. Un reel con 4.000 visualizzazioni e 90 condivisioni ha battuto
+quello con 60.000 e 11.
 
-## Then find the pattern
+Per un negozio di quartiere ricorda una cosa: il pubblico utile è quello che
+può venire in negozio. Un reel visto da 50.000 persone in tutta Italia può
+valere meno di uno visto da 3.000 persone della tua città. Se gli insights
+mostrano le città, guardale.
 
-With the top five and bottom five side by side, look for what separates them,
-and be willing to conclude something the user will not like:
+## Poi trova lo schema
 
-- **Hold at 3 seconds.** If the top and bottom differ here, it is the hook and
-  nothing else, and everything downstream is a distraction.
-- **Hook formula.** Which ids from `ig-reel/hooks.json` are in the top five?
-- **Format.** Reel, carousel, single image.
-- **Length.** Group into under 15s, 15 to 30s, 30 to 60s, over 60s.
-- **Theme.**
-- **Whether the user replied to comments in the first hour.**
-- **Day and time.** Check this **last** and only if the others show nothing.
-  It is almost never the cause and it is where people want it to be.
+Con i cinque migliori e i cinque peggiori affiancati, cerca cosa li separa, e
+sii pronto a una conclusione che all'utente non piacerà:
 
-State the finding as a claim with the evidence attached, and say how confident
-it is. With 30 posts you can see a pattern. With 6 you cannot, and saying so is
-better than inventing one.
+- **Tenuta a 3 secondi.** Se i migliori e i peggiori differiscono qui, è l'hook
+  e nient'altro, e tutto il resto è una distrazione.
+- **Formato di hook.** Quali id di `ig-reel/hooks.json` sono tra i primi cinque?
+- **Tipo di post.** Reel, carosello, foto singola.
+- **Durata.** Raggruppa in meno di 15s, 15-30s, 30-60s, oltre 60s.
+- **Tema.** Prima/dopo, dietro le quinte, prezzi, staff, recensioni, promozioni.
+- **Se l'utente ha risposto ai commenti nella prima ora.**
+- **Giorno e ora.** Guardali **per ultimi** e solo se il resto non mostra
+  niente. Non sono quasi mai la causa, ed è proprio lì che la gente vorrebbe
+  che fosse.
 
-## The distinction that saves people months
+Scrivi il risultato come un'affermazione con le prove accanto, e di' quanto ne
+sei sicuro. Con 30 post vedi uno schema. Con 6 no, e dirlo è meglio che
+inventarne uno.
 
-**A reel that gets views and no follows is not a failed reel, it is a profile
-problem.** A reel that gets no views is a hook problem. Separate the two before
-recommending anything. If non-follower reach is high and follows per reach is
-low, stop rewriting hooks and go to `/ig-profile`.
+## La distinzione che fa risparmiare mesi
+
+**Un reel che fa visualizzazioni e nessun follower non è un reel fallito, è un
+problema del profilo.** Un reel che non fa visualizzazioni è un problema
+dell'hook. Separa le due cose prima di consigliare qualunque cosa. Se la
+copertura non follower è alta e i follower per copertura sono bassi, smetti di
+riscrivere hook e passa a `/ig-profile`.
 
 ## Output
 
-```
-AUDIT  ·  31 posts  ·  Jun 12 - Sep 5  ·  median views 4,100
+Il formato è questo. I numeri qui sotto sono di fantasia, per mostrare la
+forma: nell'analisi vera sono quelli calcolati dai dati dell'utente, e se un
+dato manca si scrive che manca.
 
-TOP 5 BY OUTLIER MULTIPLE
-  18.2x  #3  Nobody Tells You   74,600 views  62% non-follower  hold@3s 71%  128 sends
-   6.4x  #1  Cost Confession    26,300 views  48% non-follower  hold@3s 64%   71 sends
+```
+ANALISI  ·  31 post  ·  12 giu - 5 set  ·  visualizzazioni mediane 1.400
+
+I 5 MIGLIORI PER MULTIPLO DI OUTLIER
+  12,4x  #13 Prima e dopo        17.400 vis.  58% non follower  tenuta@3s 69%  41 condivisioni
+   5,1x  #1  Confessione costo    7.100 vis.  44% non follower  tenuta@3s 62%  23 condivisioni
   ...
 
-BOTTOM 5
-   0.3x  #11 Numbered            1,200 views  9% non-follower   hold@3s 31%    2 sends
+I 5 PEGGIORI
+   0,3x  #11 Elenco                 420 vis.   8% non follower  tenuta@3s 29%   1 condivisione
   ...
 
-WHAT THE DATA SAYS
-1. Hold at 3 seconds is the whole story. Top five average 66%, bottom five 33%.
-   Everything else you are worried about is downstream of the first two seconds.
-2. The posts where you were the one who looked bad: mean 8.1x vs 0.9x for
-   everything else. n=5. Strongest signal here and it is not close.
-3. Tool listicles get views and nothing else. High reach, no sends, no follows.
-   Three of your bottom five.
-4. Day of week shows nothing. Your Tuesday and Friday means are inside the
-   noise. Stop optimising it.
+COSA DICONO I DATI
+1. La tenuta a 3 secondi spiega tutto. I primi cinque in media 64%, gli ultimi
+   cinque 31%. Il resto di cui ti preoccupi viene dopo i primi due secondi.
+2. I prima/dopo con il cliente in poltrona: in media 7,8x contro 0,9x di tutto
+   il resto. n=6. È il segnale più forte, e non di poco.
+3. Le foto dei prodotti sullo scaffale fanno visualizzazioni e basta: niente
+   condivisioni, niente follower. Tre dei cinque peggiori.
+4. Il giorno della settimana non mostra niente. Martedì e venerdì sono dentro
+   il rumore. Smetti di ottimizzarlo.
 
-STOP: listicles.
-DO MORE: the ones with a cost you paid and a number attached.
+SMETTI: le foto dei prodotti.
+FAI DI PIÙ: i prima/dopo, con il tempo che ci hai messo a schermo.
 ```
 
-Then hand the conclusions to `/ig-plan` so next week is built on the user's own
-evidence rather than on defaults, and to `/ig-viral` so the swipe file gets
-filtered to the formulas that work for this account specifically.
+Poi passa le conclusioni a `/ig-plan`, così la prossima settimana si costruisce
+sulle prove dell'utente invece che sui default, e a `/ig-viral`, così lo swipe
+file si restringe ai formati che funzionano per questo account.
+
+Non si pubblica niente e non si modifica niente sull'account.

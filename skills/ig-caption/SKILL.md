@@ -1,119 +1,138 @@
 ---
 name: ig-caption
 description: >-
-  Write the Instagram caption - the line that survives the "... more" cut, the
-  body, the single ask, the search terms and the three hashtags - and lint it
-  before it goes out. Use when the user says "write the caption", "caption this",
-  "what do I put in the description", has a reel or a carousel ready and needs
-  the text, or asks about hashtags.
+  Scrive la caption di Instagram in italiano: la prima riga che sopravvive al
+  taglio "... altro", il corpo, l'unica richiesta, le parole per la ricerca e
+  pochi hashtag, poi la controlla prima che esca. Usala quando l'utente dice
+  "scrivi la caption", "fammi la descrizione", "cosa scrivo sotto al post",
+  "testo per il post", ha un reel o un carosello pronto e gli serve il testo,
+  o chiede degli hashtag.
 ---
 
 # ig-caption
 
-One tool lives in this folder and it runs:
+Rispondi sempre in italiano. In questa cartella c'è uno strumento e funziona:
 
 ```bash
 python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 caption.py caption.txt --keywords "barbiere chieti,taglio uomo"
 ```
 
-It prints the caption the way the feed prints it: the first 125 characters in a
-box, everything else behind the tap. Read that box before you read anything
-else you wrote.
+Stampa la caption come la stampa il feed: i primi 125 caratteri in un
+riquadro, tutto il resto dietro il tocco. Leggi quel riquadro prima di
+qualunque altra cosa hai scritto.
 
-## First, decide which job this caption has
+Riconosce le call to action italiane (commenta PAROLA, scrivimi in privato,
+salva, condividi o tagga, prenota, link in bio, chiama, passa in negozio,
+segui, rispondi a una domanda), tira fuori la parola chiave da "Commenta
+TAGLIO", e trova le parole di ricerca anche con accenti, desinenze o parolette
+in mezzo ("barbiere chieti" trova "barbiere a Chieti").
 
-This is the decision that ruins captions when it is skipped.
+## Prima di tutto: che lavoro fa questa caption
 
-**Job A: the video already hooked them.** A Reel carries its own hook in the
-first two seconds, spoken and on screen. The caption is not a second hook and
-competing with the video is how you lose both. Its job is the ask, the context
-that makes the ask make sense, and the words people search.
+È la decisione che rovina le caption quando la si salta.
 
-**Job B: the caption is the content.** A photo, a single image, a carousel
-cover that opens a loop. Here line one is the hook and it works exactly like a
-Reel hook: concrete, short, and cut off at a cliff rather than mid-clause.
+**Lavoro A: il video li ha già agganciati.** Un Reel ha il suo hook nei primi
+due secondi, detto e a schermo. La caption non è un secondo hook, e fare
+concorrenza al video è il modo per perdere entrambi. Il suo lavoro è la
+richiesta, il contesto che la fa capire, e le parole che la gente cerca.
 
-Ask which one you are writing. If the user has a Reel with a strong hook,
-write A and say why.
+**Lavoro B: la caption è il contenuto.** Una foto, un'immagine singola, una
+copertina di carosello che apre una curiosità. Qui la prima riga è l'hook e
+funziona come quello di un Reel: concreta, corta, e tagliata su un cliffhanger,
+non a metà di una subordinata.
 
-## The shape
+Chiediti quale stai scrivendo. Se l'utente ha un Reel con un hook forte,
+scrivi la A e di' perché.
+
+## La forma
 
 ```
-Line 1      125 characters of visible space. Job A: the ask, plainly.
-            Job B: the hook.
-            Never a greeting, never a hashtag, never an emoji as the first
-            character.
-Body        short paragraphs, one line of white space between each. Two to six
-            of them. This is where the search terms live.
-The ask     one. Comment a keyword, save it, or DM. One.
-Hashtags    up to five, on their own line at the bottom, or none.
+Riga 1      125 caratteri visibili. Lavoro A: la richiesta, detta chiara.
+            Lavoro B: l'hook.
+            Mai un saluto ("Ciao a tutti!", "Eccoci"), mai un hashtag, mai
+            un'emoji come primo carattere.
+Corpo       paragrafi corti, una riga vuota tra uno e l'altro. Da due a sei.
+            Qui vivono le parole per la ricerca.
+Richiesta   una. Commenta una parola, salva, scrivimi, oppure prenota. Una.
+Hashtag     al massimo cinque, su una riga a parte in fondo, oppure nessuno.
 ```
 
-Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
-the tap and then delivers 600 characters beats one that delivers 1,800.
+Il limite è 2.200 caratteri e quasi niente ne ha bisogno. Una caption che si
+guadagna il tocco e poi dà 600 caratteri batte una che ne dà 1.800.
 
-## Hashtags, honestly
+## Hashtag, onestamente
 
-Hashtags are not a reach lever any more, and the platform has now said so with
-a product change. **Instagram capped hashtags at five per post on 18 December
-2025**, down from thirty, telling creators that "using fewer (up to 5) more
-targeted hashtags, rather than many generic ones" performs better. Adam Mosseri
-had already said in February 2025 that hashtags do not work to increase reach
-and are a label, not a distribution lever.
+Gli hashtag non sono più una leva per la copertura, e la piattaforma lo ha
+detto con una modifica al prodotto. **Dal 18 dicembre 2025 Instagram ha messo un
+tetto di cinque hashtag per post**, prima erano trenta, spiegando ai creator
+che "using fewer (up to 5) more targeted hashtags, rather than many generic
+ones" funziona meglio. Adam Mosseri aveva già detto a febbraio 2025 che gli
+hashtag non aumentano la copertura e sono un'etichetta, non una leva di
+distribuzione.
 
-So: up to five, specific, as topic labels. If the user has a block of twenty
-saved in their notes app, that block is now dead weight and the linter will
-fail it.
+Quindi: al massimo cinque, specifici, come etichette di argomento o di luogo.
+Se l'utente ha un blocco di venti hashtag salvato nelle note, quel blocco è
+peso morto e il controllo lo boccia.
 
-`#viral`, `#fyp`, `#explorepage`, `#foryou` describe nothing. Cut them.
+`#viral`, `#fyp`, `#perte`, `#virale`, `#instaitalia` non descrivono niente.
+Toglili. Per un'attività locale un hashtag col nome della città
+(`#barbierechieti`) almeno dice dove sei.
 
-## Search terms matter more than hashtags now
+## Le parole di ricerca contano più degli hashtag
 
-Instagram search reads the caption text. So the phrase the user wants to be
-found for goes in the caption as a phrase a human would type, in a sentence
-that reads normally. "Client proposals" as words in line three, not
-"#clientproposals" in a block at the bottom.
+La ricerca di Instagram legge il testo della caption. Quindi la frase per cui
+l'utente vuole essere trovato va nella caption come la scriverebbe una persona,
+dentro una frase normale. Per un'attività locale quasi sempre è **mestiere +
+città**: "barbiere a Chieti" come parole alla terza riga, non "#barbierechieti"
+in un blocco in fondo.
 
-Ask for two or three of those terms, then pass them to the linter:
+Chiedi due o tre di questi termini, poi passali al controllo:
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 caption.py bozza.txt --keywords "barbiere chieti,appuntamenti saltati"
 ```
 
-## Rules
+## Regole
 
-- **No link in the caption.** Captions are not clickable. A URL in the body is
-  dead text that says "I do not use this platform". Bio or DM.
-- **One ask.** Two asks is the same as none. `caption.py` counts them.
-- **The keyword ask needs a keyword people can type.** One word, no spaces, no
-  emoji, and say it out loud in the video too. `Comment CONTRACT` works.
-  `Comment "the contract guide"` does not.
-- **Write the first comment separately** if there is a link. Say so in the
-  receipt.
-- **Emoji as punctuation, not decoration.** The linter flags anything over
-  4 per 100 characters.
-- **Alt text is worth 20 seconds.** For carousels and photos, write it. It is
-  read by screen readers and by Instagram.
+- **Niente link nella caption.** Non si possono cliccare. Un URL nel testo è
+  testo morto che dice "questa piattaforma non la uso". Bio o messaggio privato.
+- **Una richiesta.** Due richieste valgono quanto nessuna. `caption.py` le conta.
+  "Prenota dal link in bio" lo conta come due (prenota + link in bio): lì è la
+  stessa azione, quindi decidi tu e dillo.
+- **La parola chiave deve essere una che si scrive facile.** Una parola, senza
+  spazi, senza emoji, senza accenti, e va detta anche nel video. `Commenta
+  TAGLIO` funziona. `Commenta "la guida al taglio"` no.
+- **Il telefono si può scrivere, il link no.** Per ristoranti e negozi
+  "chiamaci allo {{numero}}" è una richiesta valida. Il numero lo dà l'utente:
+  mai inventarlo.
+- **Se c'è un link, scrivi a parte il primo commento.** Dillo nel riepilogo.
+- **Emoji come punteggiatura, non decorazione.** Il controllo segnala più di 4
+  ogni 100 caratteri.
+- **Il testo alternativo vale 20 secondi.** Per caroselli e foto, scrivilo. Lo
+  leggono gli screen reader e lo legge Instagram.
+- **Clienti nelle foto:** se la caption parla di un cliente o lo nomina,
+  assicurati che l'utente abbia il suo permesso.
 
-## The loop
+## Il giro
 
-1. Decide Job A or Job B and say which.
-2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
-   anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
-   every WARN out loud rather than silently.
-5. Print the copy-ready block, then the receipt:
+1. Decidi Lavoro A o B e di' quale.
+2. Scrivi la bozza.
+3. Passala a `/ig-human`. Le caption sono corte, quindi lo slop qui si sente più
+   che in qualunque altro punto del pacchetto.
+4. Lancia `caption.py` con le parole di ricerca dell'utente. Sistema ogni
+   ERRORE. Su ogni AVVISO decidi ad alta voce, non in silenzio.
+5. Stampa il blocco pronto da copiare, poi il riepilogo con i numeri usciti
+   davvero dagli script:
 
 ```
-CAPTION READY
-job:        A - the reel carries the hook
-visible:    118 of 125 characters used before the cut
-ask:        one, comment CONTRACT
-hashtags:   3
-search:     "client proposals" in line 3, "agency pricing" in line 5
-linter:     READY
+CAPTION PRONTA
+lavoro:      A - l'hook lo fa il reel
+visibile:    103 dei 125 caratteri prima del taglio
+richiesta:   una, commenta APPUNTAMENTO (parola chiave in privato)
+hashtag:     3
+ricerca:     "barbiere a Chieti" e "appuntamenti saltati" nell'ultimo paragrafo
+controllo:   PRONTA
 ```
 
-Nothing is posted. The user pastes it.
+Non si pubblica niente. L'utente la incolla.

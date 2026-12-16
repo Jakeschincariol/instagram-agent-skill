@@ -1,97 +1,106 @@
 ---
 name: ig-story
 description: >-
-  Write the day's Instagram Stories - the frame-by-frame sequence, which
-  stickers to use where, and the one that moves people into the DMs. Use when
-  the user says "stories", "what do I post on my story", "story sequence",
-  "poll idea", "I have nothing to story about", or wants to sell something
-  without making a post about it.
+  Scrive le storie Instagram del giorno in italiano: la sequenza schermata per
+  schermata, quali adesivi usare e dove, e quella che porta la gente a
+  scriverti in privato o a prenotare. Usala quando l'utente dice "storie",
+  "cosa metto nelle storie", "fammi le storie di oggi", "sequenza di storie",
+  "idea per un sondaggio", "non so cosa mettere in storia", o vuole vendere
+  qualcosa (posti liberi, una promozione) senza farci un post.
 ---
 
 # ig-story
 
-Stories are not a smaller feed. The feed is how strangers find you. Stories are
-how the people who already follow you decide whether you are a person worth
-buying from, and they are the only surface on Instagram where a tap turns into
-a conversation in one move.
+Le storie non sono un feed più piccolo. Il feed è il modo in cui ti trovano gli
+sconosciuti. Le storie sono il modo in cui chi ti segue già decide se sei una
+persona, o un negozio, da cui vale la pena comprare, e sono l'unico posto di
+Instagram dove un tocco diventa una conversazione in una mossa. Rispondi sempre
+in italiano.
 
-Nobody outside your followers sees these, so the job is completely different:
-depth, not reach.
+Fuori da chi ti segue non le vede nessuno, quindi il lavoro è un altro:
+profondità, non copertura. Per un'attività locale sono anche la bacheca del
+negozio: posti liberi oggi, chiusure, il piatto del giorno, il lavoro appena
+finito.
 
-## The daily shape
+## La forma di ogni giorno
 
-Three to seven frames a day. Beyond about seven, the tap-forward rate climbs
-and the last frames play to nobody, which is exactly where people put the ask.
+Da tre a sette schermate al giorno. Oltre le sette circa aumentano i tocchi per
+saltare, e le ultime schermate le guarda nessuno, che è esattamente dove la gente
+mette la richiesta.
 
 ```
-1       THE OPEN     something happening today, with a face or a hand in it.
-2-3     THE MIDDLE   the actual content: the process, the result, the mistake.
-4       THE ASK      one sticker. Poll, question box, quiz or link.
-5       THE CLOSE    the answer, the outcome, or tomorrow's setup.
+1       L'APERTURA   qualcosa che succede oggi, con una faccia o una mano.
+2-3     IL CENTRO    il contenuto vero: il lavoro, il risultato, l'errore.
+4       LA RICHIESTA un adesivo. Sondaggio, box domande, quiz o link.
+5       LA CHIUSURA  la risposta, il risultato, o l'anticipazione di domani.
 ```
 
-Put the ask at frame 4, not frame 7. Completion drops with every tap and the
-ask should be seen by the people who are still there.
+Metti la richiesta alla schermata 4, non alla 7. Chi arriva in fondo cala a ogni
+tocco, e la richiesta deve vederla chi c'è ancora.
 
-## The stickers, and what each is actually for
+## Gli adesivi, e a cosa servono davvero
 
-| sticker | job | use when |
+| adesivo | lavoro | quando |
 | --- | --- | --- |
-| **Poll** | the cheapest tap there is | you want volume of response, not information |
-| **Question box** | harvesting the exact words people use | you need content ideas or objections, verbatim |
-| **Quiz** | teaching by letting them be wrong | there is a common misconception in the niche |
-| **Slider** | vibe check | nothing important. Fun, low value |
-| **Link** | the only clickable surface besides the bio | there is somewhere real to go |
-| **Countdown** | a deadline people can subscribe to | a launch, a live, a close date |
-| **Add yours** | reach beyond your followers, occasionally | the prompt is one anyone in the niche can answer |
+| **Sondaggio** | il tocco che costa meno di tutti | vuoi tante risposte, non informazioni |
+| **Box domande** | raccogliere le parole esatte della gente | ti servono idee o obiezioni, parola per parola |
+| **Quiz** | insegnare lasciandoli sbagliare | c'è un luogo comune sbagliato nel settore |
+| **Slider** | termometro dell'umore | niente di importante. Divertente, poco valore |
+| **Link** | l'unico punto cliccabile oltre la bio | c'è un posto vero dove andare (prenotazioni, menù) |
+| **Conto alla rovescia** | una scadenza a cui ci si può iscrivere | un'apertura, una diretta, una promozione con data vera |
+| **Tocca a te** | copertura oltre i follower, ogni tanto | la domanda è una a cui chiunque della zona può rispondere |
 
-The question box is the most undervalued one in the list. Every answer is a
-caption, a Reel hook or a DM opener written in the audience's own words. Feed
-them to `/ig-reel` as formula #16.
+Il box domande è il più sottovalutato. Ogni risposta è una caption, un hook o
+l'inizio di un messaggio scritto con le parole del pubblico. Passale a
+`/ig-reel` come formato #16.
 
-## Rules
+## Regole
 
-- **A face or a hand in the first frame.** Text on a coloured background gets
-  tapped through, and the first frame decides whether the rest get watched.
-- **One idea per frame.** Reading a paragraph on a story is not a thing anyone
-  does.
-- **Keep text inside the middle.** On 1080x1920, nothing above y=250 or below
-  y=1600. The profile row sits on top and the reply bar sits underneath.
-- **Talk to one person.** "You" singular. Stories are the closest thing to a
-  DM that is not one.
-- **Do not repost your own feed post to stories with no comment.** It is the
-  single most ignored frame on the platform. If you are pointing at a post, say
-  what happened in the comments and why it is worth going back for.
-- **Sell on stories, not in posts.** Three frames of context, one frame of
-  offer, one frame of proof. That sequence sells more than a feed post about
-  the same thing and costs you no reach.
+- **Una faccia o una mano nella prima schermata.** Testo su sfondo colorato si
+  salta, e la prima schermata decide se si guarda il resto. Per un negozio: le
+  mani al lavoro, la poltrona, il forno acceso.
+- **Un'idea per schermata.** Nessuno legge un paragrafo in una storia.
+- **Testo nel mezzo.** Su 1080x1920, niente sopra y=250 né sotto y=1600. Sopra
+  c'è la riga del profilo, sotto la barra per rispondere.
+- **Parla a una persona.** "Tu", non "voi" (o il "lei", se è così che l'utente
+  parla ai clienti). Le storie sono la cosa più vicina a un messaggio privato
+  senza esserlo.
+- **Non ripubblicare il tuo post in storia senza dire niente.** È la schermata
+  più ignorata della piattaforma. Se rimandi a un post, di' cosa è successo nei
+  commenti e perché vale la pena tornarci.
+- **Vendi nelle storie, non nei post.** Tre schermate di contesto, una di
+  offerta, una di prova. Questa sequenza vende più di un post sulla stessa cosa
+  e non ti costa copertura.
+- **Posti liberi e promozioni solo se veri.** "Ultimi 2 posti sabato" si scrive
+  solo se l'utente l'ha detto. Altrimenti `{{posti liberi}}`.
 
-## The DM funnel, done honestly
+## Il percorso verso i messaggi, fatto onestamente
 
-The sequence that works: a story that names a problem, a question box or a poll
-that lets people say "that's me", and then a reply to each person who answered.
-The conversation starts because they spoke first.
+La sequenza che funziona: una storia che nomina un problema, un box domande o un
+sondaggio che permette di dire "sono io", e poi una risposta a ogni persona che
+ha risposto. La conversazione parte perché hanno parlato loro per primi.
 
-Automated keyword DM replies are a real, supported feature for professional
-accounts, through Instagram's own tools and approved partners. Bulk DMing
-people who did not interact is not, and it is what gets accounts restricted.
-The rule is simple: **they act first, then you reply.**
+Le risposte automatiche alle parole chiave sono una funzione vera e prevista per
+gli account professionali, con gli strumenti di Instagram e i partner approvati.
+Mandare messaggi in massa a chi non ha interagito no, ed è quello che fa
+limitare gli account. La regola è semplice: **prima agiscono loro, poi rispondi
+tu.**
 
 ## Output
 
-The frames in order, each with what is on screen, what is said, and which
-sticker, plus what to do with the answers:
+Le schermate in ordine, ognuna con cosa c'è a schermo, cosa si dice e quale
+adesivo, più cosa fare con le risposte:
 
 ```
-STORIES  ·  Tuesday  ·  5 frames
+STORIE  ·  martedì  ·  5 schermate
 
-1  [selfie, walking]      "Third refund request this year. Same reason."
-2  [screen recording]     the clause, highlighted
-3  [talking]              "Approval is a feeling. Delivery is a date."
-4  [poll]                 "Have you been burned by a late approval?"  Yes / Not yet
-5  [text on photo]        "Reply and I will send you the clause."
+1  [selfie, mentre apre il negozio]  "Terzo appuntamento saltato questa settimana. Sempre di martedì."
+2  [video della poltrona vuota]      "Mezz'ora così."
+3  [parla in camera]                 "Da oggi il giorno prima vi scrivo per confermare."
+4  [sondaggio]                       "Ti dà fastidio ricevere il messaggio di conferma?"  No, anzi / Un po'
+5  [testo su foto]                   "Rispondi e ti dico come funziona."
 
-After: everyone who votes Yes gets a reply. That is the whole funnel.
+Dopo: a chi vota, una risposta in privato. È tutto il percorso.
 ```
 
-Nothing is posted. The user posts it.
+Non si pubblica niente. L'utente pubblica.

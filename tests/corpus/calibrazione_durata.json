@@ -1,0 +1,31 @@
+{
+  "nota": "Set parallelo per calibrare la velocità di lettura in beats.py. 'en' sono i 26 esempi di hooks.json della versione originale inglese; 'it' è la loro traduzione fedele, detta come la direbbe un italiano (stesso contenuto, niente adattamento al negozio locale). Ipotesi di calibrazione: due frasi con lo stesso contenuto durano più o meno lo stesso tempo nelle due lingue. Vedi tests/calibra_durata.py.",
+  "coppie": [
+    {"en": "$18,000 is what one missing clause cost me.", "it": "Diciottomila dollari: tanto mi è costata una clausola che mancava."},
+    {"en": "Stop posting three times a day. Post twice and reply to every comment for an hour.", "it": "Smetti di pubblicare tre volte al giorno. Pubblica due volte e rispondi a ogni commento per un'ora."},
+    {"en": "Nobody tells you that your first 30 reels are supposed to flop.", "it": "Nessuno te lo dice, ma i tuoi primi 30 reel devono andare male."},
+    {"en": "This $12 tool replaced the editor I was paying $2,000 a month.", "it": "Questo strumento da 12 dollari ha sostituito il montatore che pagavo 2.000 dollari al mese."},
+    {"en": "Proposals used to take me five hours. They take twenty minutes now.", "it": "Per un preventivo ci mettevo cinque ore. Adesso ci metto venti minuti."},
+    {"en": "I posted one reel a day for 60 days. Here is what it did to my DMs.", "it": "Ho pubblicato un reel al giorno per 60 giorni. Ecco cosa è successo ai miei messaggi."},
+    {"en": "You are writing captions wrong, and it is not your fault. Instagram hides everything after line one.", "it": "Scrivi le caption nel modo sbagliato, e non è colpa tua. Instagram nasconde tutto dopo la prima riga."},
+    {"en": "I spent six years selling agency retainers. Here is what we never put in the proposal.", "it": "Ho passato sei anni a vendere contratti di agenzia. Ecco cosa non scrivevamo mai nel preventivo."},
+    {"en": "Steal this four-line follow-up. It took me two years and a lot of dead leads.", "it": "Rubami questo messaggio di quattro righe. Mi ci sono voluti due anni e un sacco di clienti persi."},
+    {"en": "If your reels get views and no followers, the next 40 seconds fix it.", "it": "Se i tuoi reel fanno visualizzazioni ma niente follower, i prossimi 40 secondi lo risolvono."},
+    {"en": "Five caption edits that double saves. Number four is the one nobody does.", "it": "Cinque modifiche alla caption che raddoppiano i salvataggi. La quarta non la fa nessuno."},
+    {"en": "\"I don't want to be on camera.\" Fine. Here is the faceless version that still sells.", "it": "\"Non voglio stare davanti alla telecamera.\" Va bene. Ecco la versione senza faccia che vende lo stesso."},
+    {"en": "This was my profile in March. This is it now. I changed the name field, nothing else.", "it": "Questo era il mio profilo a marzo. Questo è adesso. Ho cambiato solo il nome, nient'altro."},
+    {"en": "Photographers charging under $2,000: this is the pricing page you have been avoiding.", "it": "Fotografi che chiedono meno di 2.000 dollari: questa è la pagina dei prezzi che state evitando."},
+    {"en": "My first 47 reels averaged 300 views. Number 48 did 400,000. One thing was different.", "it": "I miei primi 47 reel facevano in media 300 visualizzazioni. Il quarantottesimo ne ha fatte 400.000. Era cambiata una cosa sola."},
+    {"en": "\"How do I post consistently without hating it?\" I get this one every week.", "it": "\"Come faccio a pubblicare con costanza senza odiarlo?\" Me lo chiedete ogni settimana."},
+    {"en": "Carousels versus reels. I ran both for 90 days and it was not close.", "it": "Caroselli contro reel. Li ho usati tutti e due per 90 giorni e non c'è stata partita."},
+    {"en": "Watch what happens when I paste a competitor's caption into this.", "it": "Guarda cosa succede quando incollo qui dentro la caption di un concorrente."},
+    {"en": "Your top nine grid crops change the second you post a reel. Fix the covers first.", "it": "I ritagli delle prime nove foto cambiano appena pubblichi un reel. Prima sistema le copertine."},
+    {"en": "You do not need a niche. You need one person you can name.", "it": "Non ti serve una nicchia. Ti serve una persona a cui sai dare un nome."},
+    {"en": "...and that is when the client asked for the money back. Three days after approving it.", "it": "...e lì il cliente ha chiesto indietro i soldi. Tre giorni dopo averlo approvato."},
+    {"en": "Nice guys finish first.", "it": "I bravi ragazzi arrivano primi."},
+    {"en": "33% of high school graduates never read another book.", "it": "Il 33% dei diplomati non legge più un libro."},
+    {"en": "This is the new Sony point and shoot, and it fixes the one thing I hated.", "it": "Questa è la nuova compatta della Sony, e sistema l'unica cosa che odiavo."},
+    {"en": "There was one creator who grew a million subscribers in a single month.", "it": "C'è stato un creator che ha fatto un milione di iscritti in un mese solo."},
+    {"en": "The fastest way to get confident is to build evidence you cannot argue with.", "it": "Il modo più veloce per avere fiducia in te stesso è accumulare prove che non puoi contestare."}
+  ]
+}
