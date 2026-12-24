@@ -53,10 +53,9 @@ Marka sesini `templates/voice.tr.md` şablonundan oluşturup `~/.claude/instagra
 
 ## Türkçe desteğin sınırları
 
-- Bu PR **dokümantasyon katkısıdır**. Python betikleri, JSON sözlükleri ve İngilizce varsayılanlar değiştirilmez.
-- Betiklerin İngilizce sözcük listeleri ve ASCII odaklı sözcük kuralları Türkçe açılış/üslup puanlarını yanıltabilir. Türkçe puanları doğrulanmış ölçüm gibi kullanmayın.
-- Türkçe konuşma süresini sesli prova ile ölçün; kaynak `beats.py` Türkçe karakterleri sözcük hesabında bölebilir.
-- Kaynak araçlarda `--lang tr` seçeneği yoktur. Betik çıktıları İngilizcedir. Türkçe dil işleme desteği ayrı bir kod değişikliği gerektirir.
+- `hookscore.py` Türkçe satırları `hookscore_tr.py` kurallarıyla puanlar (`--lang auto|en|tr`). Örnek: “5000 dolara” ve “beş bin dolara” yazılışları artık aynı puanı (84,4) alır; önce 47,6 ve 30,0 idi. Ayrıntılı kapsam ve sınırlar: [skills/ig-reel/SKILL.tr.md](skills/ig-reel/SKILL.tr.md#türkçe-puanlama-örnek-ve-kapsam).
+- Diğer Python betikleri, JSON sözlükleri ve İngilizce puanlama davranışı değişmedi. Betik çıktıları İngilizcedir.
+- Türkçe konuşma süresini sesli prova ile ölçün; `beats.py` Türkçe karakterleri sözcük hesabında bölebilir.
 - `humanize.py` görünmez biçim karakterlerini kaldırırken emoji birleşimlerini bozabilir; özgün emoji ve bağlantıları elle kontrol edin.
 - `swipe.py` girdisinde 4500 gibi tam tamsayı kullanın. K/M/bin biçimindeki kısaltmalar yanlış yorumlanabilir. Hesap medyanı ile takipçi sayısını eşdeğer taban saymayın.
 - Açılış ve üslup puanları viral olma veya AI yazarlığı olasılığı değildir. Özgün projenin İngilizce ölçümleri Türkçe metinleri doğrulamaz.
