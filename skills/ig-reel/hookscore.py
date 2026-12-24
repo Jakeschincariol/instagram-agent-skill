@@ -28,6 +28,10 @@ Usage
   python3 hookscore.py --hook "I lost $18,000 on one missing contract."
   pbpaste | python3 hookscore.py -
   python3 hookscore.py hooks.txt --json
+  python3 hookscore.py hooks.txt --lang tr    # auto (default), en or tr
+
+Turkish lines are detected and scored with the rules in hookscore_tr.py. The
+figures above were measured on English only; Turkish is not validated.
 """
 
 import argparse
@@ -35,6 +39,8 @@ import json
 import re
 import statistics
 import sys
+
+import hookscore_tr
 
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 NUMBER_RE = re.compile(
@@ -120,10 +126,11 @@ def words(text):
 
 def check_length(text):
     """A hook has to land before the thumb moves. Roughly two seconds."""
-    w = words(text)
-    n = len(w)
+    return length_score(len(words(text)), len(text.strip()))
+
+
+def length_score(n, chars):
     secs = n / 2.75                      # ~165 words per minute, spoken
-    chars = len(text.strip())
     if 5 <= n <= 12:
         score = 100.0
     elif n < 5:
@@ -142,8 +149,12 @@ def check_specificity(text):
     low = [w.lower().strip("'’") for w in words(text)]
     spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
     hits = len(nums) + len(propers) + len(spoken)
-    score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
+    return specificity_score(hits, found)
+
+
+def specificity_score(hits, found):
+    score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     return score, (f"{hits} concrete marker(s)" + (f": {found}" if found else
                    " - no number, no name, nothing checkable"))
 
@@ -155,6 +166,10 @@ def check_stakes(text):
     markers = sorted(set(hits))
     if re.search(r"\$\s?\d", text):
         markers.append("a price")
+    return stakes_score(markers)
+
+
+def stakes_score(markers):
     n = len(markers)
     score = {0: 20.0, 1: 70.0}.get(n, 100.0)
     detail = f"{n} tension marker(s)" + (f": {', '.join(markers[:4])}" if markers else
@@ -181,6 +196,10 @@ def check_frontload(text):
                 or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
             payload = i
             break
+    return frontload_score(payload, penalty, hit_opener)
+
+
+def frontload_score(payload, penalty, hit_opener):
     if payload is None:
         base = 30.0
         where = "no payload word anywhere in the line"
@@ -213,7 +232,24 @@ def check_address(text):
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 
 
-def run(text):
+def run_turkish(text):
+    a = hookscore_tr.analyse(text)
+    results = {
+        "LENGTH": length_score(a["words"], a["chars"]),
+        "SPECIFICITY": specificity_score(len(a["markers"]), ", ".join(a["markers"][:4])),
+        "STAKES": stakes_score(a["stakes"]),
+        "FRONTLOAD": frontload_score(a["payload"], 30 if a["opener"] else 0, a["opener"]),
+        "ADDRESS": a["address"],
+    }
+    # Hashtag and emoji rules are not language specific.
+    shared = [msg for pattern, msg in DEALBREAKERS
+              if pattern in (HASHTAG_RE, EMOJI_RE) and pattern.search(text)]
+    return combine(results, a["flags"] + shared)
+
+
+def run(text, lang="auto"):
+    if lang == "tr" or (lang == "auto" and hookscore_tr.is_turkish(text)):
+        return run_turkish(text)
     results = {
         "LENGTH": check_length(text),
         "SPECIFICITY": check_specificity(text),
@@ -222,6 +258,10 @@ def run(text):
         "ADDRESS": check_address(text),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
+    return combine(results, flags)
+
+
+def combine(results, flags):
     scores = [results[c][0] for c in CHECKS]
     # The weakest property caps the hook, same logic as detect.py: one bad
     # property is enough for the thumb to keep moving.
@@ -273,6 +313,7 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
     ap.add_argument("--hook", help="score a single hook given on the command line")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=["auto", "en", "tr"], default="auto")
     args = ap.parse_args()
 
     if args.hook:
@@ -286,7 +327,7 @@ def main():
 
     payload = []
     for line in lines:
-        results, overall, verdict, flags = run(line)
+        results, overall, verdict, flags = run(line, args.lang)
         payload.append({
             "hook": line,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -301,7 +342,7 @@ def main():
         return
 
     if len(payload) == 1:
-        results, overall, verdict, flags = run(lines[0])
+        results, overall, verdict, flags = run(lines[0], args.lang)
         render_one(lines[0], results, overall, verdict, flags)
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))
